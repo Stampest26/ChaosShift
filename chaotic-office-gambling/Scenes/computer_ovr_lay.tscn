@@ -1,0 +1,201 @@
+[gd_scene format=3 uid="uid://dbr218u5sriw"]
+
+[ext_resource type="Script" uid="uid://camrcf2gwhwc8" path="res://Scripts/computer_ovr_lay.gd" id="1_j8tun"]
+[ext_resource type="FontFile" uid="uid://b565ba44pj6fp" path="res://Sprites/PixelOperator.ttf" id="2_h0ib2"]
+
+[sub_resource type="Theme" id="Theme_4kpch"]
+
+[sub_resource type="Theme" id="Theme_55t7d"]
+default_font = ExtResource("2_h0ib2")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frkhe"]
+bg_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_erwvk"]
+font = ExtResource("2_h0ib2")
+font_size = 37
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1p5hy"]
+bg_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+
+[sub_resource type="Theme" id="Theme_7jpgs"]
+default_font = ExtResource("2_h0ib2")
+
+[sub_resource type="LabelSettings" id="LabelSettings_h1m7h"]
+font = ExtResource("2_h0ib2")
+font_size = 27
+font_color = Color(0, 0, 0, 1)
+
+[node name="ComputerOvrLay" type="CanvasLayer" unique_id=1349595848 node_paths=PackedStringArray("ScreenUI", "AppWindow", "WindowTitle", "CloseWindowBtn", "PowerBtn", "FilesBtn", "SupportBtn", "BlackjackBtn", "SupportView", "FilesView", "BlackjackView")]
+script = ExtResource("1_j8tun")
+ScreenUI = NodePath("UI")
+AppWindow = NodePath("UI/CompPanel")
+WindowTitle = NodePath("UI/CompPanel/VBoxContainer/Title")
+CloseWindowBtn = NodePath("UI/CompPanel/VBoxContainer/PanelContainer/Header/CloseButton")
+PowerBtn = NodePath("UI/Desktop/Taskbar/StartBtn")
+FilesBtn = NodePath("UI/Desktop/FilesBtn")
+SupportBtn = NodePath("UI/Desktop/SupportBtn")
+BlackjackBtn = NodePath("UI/Desktop/BlackjackBtn")
+SupportView = NodePath("UI/CompPanel/VBoxContainer/SupportView")
+FilesView = NodePath("UI/CompPanel/VBoxContainer/FilesView")
+BlackjackView = NodePath("UI/CompPanel/VBoxContainer/BlackjackView")
+
+[node name="UI" type="Control" parent="." unique_id=549956673]
+self_modulate = Color(0.7571295, 0.28275618, 0.3583394, 1)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_4kpch")
+
+[node name="Dim" type="ColorRect" parent="UI" unique_id=551604457]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="Desktop" type="Control" parent="UI" unique_id=2096724559]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_55t7d")
+
+[node name="DesktopBG" type="ColorRect" parent="UI/Desktop" unique_id=994957747]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3589074, 0.68009645, 0.7857255, 1)
+
+[node name="FilesBtn" type="Button" parent="UI/Desktop" unique_id=392516381]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -233.0
+offset_top = 234.0
+offset_right = -124.0
+offset_bottom = 293.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "File Requests"
+
+[node name="SupportBtn" type="Button" parent="UI/Desktop" unique_id=1226802123]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -370.0
+offset_top = 235.0
+offset_right = -253.0
+offset_bottom = 294.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Customer Support"
+
+[node name="BlackjackBtn" type="Button" parent="UI/Desktop" unique_id=1076408607]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -508.0
+offset_top = 234.0
+offset_right = -391.0
+offset_bottom = 294.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Blackjack.exe"
+
+[node name="Taskbar" type="Panel" parent="UI/Desktop" unique_id=525929849]
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 51.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_frkhe")
+
+[node name="StartBtn" type="Button" parent="UI/Desktop/Taskbar" unique_id=564081122]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 16.0
+offset_right = 128.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 13
+text = "Power"
+
+[node name="Clock" type="Label" parent="UI/Desktop/Taskbar" unique_id=329450353]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 5.0
+offset_right = 119.0
+offset_bottom = 88.0
+text = "12:30
+"
+label_settings = SubResource("LabelSettings_erwvk")
+
+[node name="CompPanel" type="PanelContainer" parent="UI" unique_id=767495381]
+visible = false
+custom_minimum_size = Vector2(700, 450)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -225.0
+offset_right = 350.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1p5hy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/CompPanel" unique_id=750696623]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/CompPanel/VBoxContainer" unique_id=116190135]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="UI/CompPanel/VBoxContainer/PanelContainer" unique_id=341512794]
+layout_mode = 2
+theme = SubResource("Theme_7jpgs")
+
+[node name="CloseButton" type="Button" parent="UI/CompPanel/VBoxContainer/PanelContainer/Header" unique_id=580071633]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+size_flags_stretch_ratio = 0.0
+theme_override_fonts/font = ExtResource("2_h0ib2")
+theme_override_font_sizes/font_size = 30
+text = "X"
+
+[node name="Title" type="Label" parent="UI/CompPanel/VBoxContainer" unique_id=833045302]
+layout_mode = 2
+mouse_filter = 1
+text = "Employee Terminal "
+label_settings = SubResource("LabelSettings_h1m7h")
+
+[node name="SupportView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=21015611]
+layout_mode = 2
+
+[node name="FilesView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=613332028]
+layout_mode = 2
+
+[node name="BlackjackView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=1200519228]
+layout_mode = 2

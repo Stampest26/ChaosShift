@@ -8,14 +8,18 @@
 [ext_resource type="Texture2D" uid="uid://dr41jqtqj2bh6" path="res://Sprites/Cup Sprite (1).png" id="4_50glp"]
 [ext_resource type="Texture2D" uid="uid://d01cnwb626ofb" path="res://Sprites/Cursor Sprite (1).png" id="5_jw32o"]
 [ext_resource type="PackedScene" uid="uid://br5sjem7rc5b2" path="res://Scenes/water_cooler.tscn" id="6_3dxm6"]
-[ext_resource type="PackedScene" uid="uid://dbr218u5sriw" path="res://computer_ovr_lay.tscn" id="7_trn2v"]
-[ext_resource type="PackedScene" uid="uid://7wp12dy8l87d" path="res://door.tscn" id="10_bmxlf"]
+[ext_resource type="PackedScene" uid="uid://dbr218u5sriw" path="res://Scenes/computer_ovr_lay.tscn" id="7_trn2v"]
+[ext_resource type="Texture2D" uid="uid://dqfa35wb4kgyt" path="res://Sprites/computer.png" id="10_4kpch"]
+[ext_resource type="Script" uid="uid://d0ld32fwhg53d" path="res://Scenes/computerobj.gd" id="11_grg3l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dojnb"]
 size = Vector2(168, 647)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_told4"]
 radius = 25.019993
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nrtow"]
+size = Vector2(323.05444, 186.99359)
 
 [node name="Main" type="Node2D" unique_id=519082967]
 
@@ -62,17 +66,12 @@ scale = Vector2(0.2, 0.2)
 monitoring = false
 
 [node name="WaterCooler" parent="." unique_id=133356165 instance=ExtResource("6_3dxm6")]
-position = Vector2(-1634, 11)
+position = Vector2(-1585, 27)
 scale = Vector2(0.5, 0.5)
 monitoring = false
 
-[node name="ComputerOvrLay" parent="." unique_id=1349595848 instance=ExtResource("7_trn2v")]
-visible = false
-
-[node name="Door" parent="." unique_id=1795744225 instance=ExtResource("10_bmxlf")]
-position = Vector2(1284, -61)
-
 [node name="Cursor" type="Area2D" parent="." unique_id=1878698223]
+z_index = 10
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cursor" unique_id=560145853]
@@ -81,6 +80,24 @@ shape = SubResource("CircleShape2D_told4")
 [node name="CursorImage" type="Sprite2D" parent="Cursor" unique_id=702000767]
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("5_jw32o")
+
+[node name="ComputerOvrLay" parent="." unique_id=1349595848 instance=ExtResource("7_trn2v")]
+
+[node name="Computer" type="Sprite2D" parent="." unique_id=2018640118]
+position = Vector2(-96.999985, -162)
+scale = Vector2(1.3735632, 1.3075314)
+texture = ExtResource("10_4kpch")
+
+[node name="Area2D" type="Area2D" parent="Computer" unique_id=2021169730 node_paths=PackedStringArray("CompOverlay")]
+monitoring = false
+script = ExtResource("11_grg3l")
+CompOverlay = NodePath("../../ComputerOvrLay")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Computer/Area2D" unique_id=1011723568]
+visible = false
+position = Vector2(4.368187, 12.045601)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_nrtow")
 
 [connection signal="mouse_entered" from="Camera2D/LeftCollider" to="Camera2D" method="_on_left_collider_mouse_entered"]
 [connection signal="mouse_exited" from="Camera2D/LeftCollider" to="Camera2D" method="_on_left_collider_mouse_exited"]

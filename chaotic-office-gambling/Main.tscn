@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dg8tw65vfw7ja"]
+
+[ext_resource type="Script" path="res://game_manager.gd" id="1_3dxm6"]
+[ext_resource type="Script" path="res://player_input_manager.gd" id="2_lgr22"]
+[ext_resource type="Script" path="res://cameraMovement.gd" id="4_trn2v"]
+[ext_resource type="PackedScene" uid="uid://dbr218u5sriw" path="res://Scenes/computer_ovr_lay.tscn" id="7_trn2v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dojnb"]
+size = Vector2(168, 647)
+
+[node name="Main" type="Node2D" unique_id=519082967]
+
+[node name="GameManager" type="Node2D" parent="." unique_id=705769079]
+script = ExtResource("1_3dxm6")
+
+[node name="PlayerInputManager" type="Node2D" parent="." unique_id=2035328240]
+script = ExtResource("2_lgr22")
+
+[node name="Office(bent)" type="Sprite2D" parent="." unique_id=647950536]
+scale = Vector2(2, 2)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1371491240]
+script = ExtResource("4_trn2v")
+scrollSpeed = 300.0
+maxDistance = 1240.0
+
+[node name="LeftCollider" type="Area2D" parent="Camera2D" unique_id=137741008]
+position = Vector2(-564, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/LeftCollider" unique_id=574610539]
+position = Vector2(74, -1.5)
+shape = SubResource("RectangleShape2D_dojnb")
+
+[node name="RightCollider" type="Area2D" parent="Camera2D" unique_id=221392570]
+position = Vector2(420, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/RightCollider" unique_id=1285978517]
+position = Vector2(74, -1.5)
+shape = SubResource("RectangleShape2D_dojnb")
+
+[node name="HeldObject" type="Sprite2D" parent="Camera2D" unique_id=1310422758]
+position = Vector2(237, 155)
+scale = Vector2(0.4, 0.4)
+
+[node name="Rose" parent="." unique_id=1650330931]
+position = Vector2(370, -71)
+scale = Vector2(0.2, 0.2)
+
+[node name="ComputerOvrLay" parent="." unique_id=1349595848 instance=ExtResource("7_trn2v")]
+visible = false
+
+[connection signal="mouse_entered" from="Camera2D/LeftCollider" to="Camera2D" method="_on_left_collider_mouse_entered"]
+[connection signal="mouse_exited" from="Camera2D/LeftCollider" to="Camera2D" method="_on_left_collider_mouse_exited"]
+[connection signal="mouse_entered" from="Camera2D/RightCollider" to="Camera2D" method="_on_right_collider_mouse_entered"]
+[connection signal="mouse_exited" from="Camera2D/RightCollider" to="Camera2D" method="_on_right_collider_mouse_exited"]
