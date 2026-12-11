@@ -6,7 +6,9 @@ extends Node2D
 
 @export var CursorImage : Sprite2D
 @export var CupSprite : Texture
+@export var PaperSprite : Texture
 @export var CursorSprite: Texture
+
 
 
 #var mouse_direction := Vector2.ZERO
@@ -44,9 +46,19 @@ func interactWithItem(item):
 			else:
 				print("NO WATER IN HAND") ######TODO MAKE A DISPLAY FOR TEXT
 		"WaterCooler":
-			HandHeldObject = "Water"
-			CursorImage.texture = CupSprite
+			if HandHeldObject == "None":
+				HandHeldObject = "Water"
+				CursorImage.texture = CupSprite
 		"Door":
 			item.invertDoorState()
+		"PaperStack":
+			if HandHeldObject == "None":
+				item.remove_paper()
+				HandHeldObject = "Paper"
+				CursorImage.texture = PaperSprite
+		"Shredder":
+			if HandHeldObject == "Paper":
+				HandHeldObject = "None"
+				CursorImage.texture = CursorSprite
 			
 	

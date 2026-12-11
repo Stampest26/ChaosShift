@@ -16,6 +16,8 @@ var isDoorOpen := false
 @export var coworkerSprite : Texture
 @export var janitorSprite : Texture
 
+var PaperStack = preload("res://paper_stack.tscn")
+
 var isBossAtDoor:bool
 var isCoWorkerAtDoor:bool
 var isJanitorAtDoor
@@ -28,10 +30,14 @@ func _on_door_event_timeout() -> void:
 		change_door_state(true) #Open Door
 		PersonSprite.texture = coworkerSprite
 		#playaudio
-		#put in papers
-		$PersonEventTimer.start(1)
+		var newPaperStack = PaperStack.instantiate()
+		add_child(newPaperStack)
+		newPaperStack.global_position = Vector2(-1015,76)
+		$PersonEventTimer.start(3)
 	elif randf() > 0.33: 
-		print("BossHere")
+		isBossAtDoor = true
+		PersonSprite.texture = bossSprite
+		$PersonEventTimer.start(3)
 		
 	else:
 		print("JanitorHere")
@@ -39,7 +45,7 @@ func _on_door_event_timeout() -> void:
 		change_door_state(true) #Open Door
 		PersonSprite.texture = janitorSprite
 		#PlayAudio
-		$PersonEventTimer.start(2)
+		$PersonEventTimer.start(3)
 
 func invertDoorState():
 	change_door_state(!isDoorOpen)

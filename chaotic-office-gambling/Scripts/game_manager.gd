@@ -8,3 +8,10 @@ func GameOver():
 
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	pass # Replace with function body.
+
+
+func _on_paper_stack_failed_task() -> void:
+	Dollhairs -= 10
+
+func _on_paper_stack_completed_task() -> void:
+	Dollhairs += 10
