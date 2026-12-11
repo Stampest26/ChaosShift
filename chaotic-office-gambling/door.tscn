@@ -2,12 +2,24 @@
 
 [ext_resource type="Script" uid="uid://i41nfkj5jmah" path="res://Scripts/door.gd" id="1_v6xrn"]
 [ext_resource type="Texture2D" uid="uid://d3l54cjsxnvgn" path="res://Sprites/Door Sprite (1).png" id="2_0phs7"]
+[ext_resource type="Texture2D" uid="uid://byquic4ympekp" path="res://Sprites/Door Sprite.png" id="2_50cdl"]
+[ext_resource type="Texture2D" uid="uid://iu34u08j1d2t" path="res://Sprites/Boss Sprite.png" id="4_50cdl"]
+[ext_resource type="Texture2D" uid="uid://dh6i0fuk8hdfb" path="res://Sprites/Coworker Sprite.png" id="5_4xadh"]
+[ext_resource type="Texture2D" uid="uid://cpo21rov31ri5" path="res://Sprites/Janitor Sprite.png" id="6_6hwww"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_told4"]
 size = Vector2(256, 441)
 
-[node name="Door" type="Area2D" unique_id=1795744225]
+[node name="Door" type="Area2D" unique_id=1795744225 node_paths=PackedStringArray("DoorSprite", "PersonSprite")]
+collision_mask = 4
 script = ExtResource("1_v6xrn")
+openDoorTexture = ExtResource("2_50cdl")
+closedDoorTexture = ExtResource("2_0phs7")
+DoorSprite = NodePath("DoorSprite")
+PersonSprite = NodePath("PersonSprite")
+bossSprite = ExtResource("4_50cdl")
+coworkerSprite = ExtResource("5_4xadh")
+janitorSprite = ExtResource("6_6hwww")
 
 [node name="DoorSprite" type="Sprite2D" parent="." unique_id=260604526]
 texture = ExtResource("2_0phs7")
@@ -17,5 +29,16 @@ position = Vector2(-1, 0.5)
 shape = SubResource("RectangleShape2D_told4")
 
 [node name="DoorEvent" type="Timer" parent="." unique_id=1614635485]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="PersonSprite" type="Sprite2D" parent="." unique_id=1014167931]
+position = Vector2(1, 18)
+scale = Vector2(0.9, 0.9)
+
+[node name="PersonEventTimer" type="Timer" parent="." unique_id=220032976]
+one_shot = true
 
 [connection signal="timeout" from="DoorEvent" to="." method="_on_door_event_timeout"]
+[connection signal="timeout" from="PersonEventTimer" to="." method="_on_person_event_timer_timeout"]

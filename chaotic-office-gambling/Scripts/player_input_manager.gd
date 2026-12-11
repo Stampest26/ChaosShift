@@ -46,5 +46,7 @@ func interactWithItem(item):
 		"WaterCooler":
 			HandHeldObject = "Water"
 			CursorImage.texture = CupSprite
+		"Door":
+			item.invertDoorState()
 			
 	

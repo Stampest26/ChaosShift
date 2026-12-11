@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://d01cnwb626ofb" path="res://Sprites/Cursor Sprite (1).png" id="5_jw32o"]
 [ext_resource type="PackedScene" uid="uid://br5sjem7rc5b2" path="res://Scenes/water_cooler.tscn" id="6_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://dbr218u5sriw" path="res://computer_ovr_lay.tscn" id="7_trn2v"]
+[ext_resource type="PackedScene" uid="uid://7wp12dy8l87d" path="res://door.tscn" id="10_bmxlf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dojnb"]
 size = Vector2(168, 647)
@@ -61,9 +62,15 @@ scale = Vector2(0.2, 0.2)
 monitoring = false
 
 [node name="WaterCooler" parent="." unique_id=133356165 instance=ExtResource("6_3dxm6")]
-position = Vector2(-1585, 27)
+position = Vector2(-1634, 11)
 scale = Vector2(0.5, 0.5)
 monitoring = false
+
+[node name="ComputerOvrLay" parent="." unique_id=1349595848 instance=ExtResource("7_trn2v")]
+visible = false
+
+[node name="Door" parent="." unique_id=1795744225 instance=ExtResource("10_bmxlf")]
+position = Vector2(1284, -61)
 
 [node name="Cursor" type="Area2D" parent="." unique_id=1878698223]
 collision_layer = 2
@@ -74,9 +81,6 @@ shape = SubResource("CircleShape2D_told4")
 [node name="CursorImage" type="Sprite2D" parent="Cursor" unique_id=702000767]
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("5_jw32o")
-
-[node name="ComputerOvrLay" parent="." unique_id=1349595848 instance=ExtResource("7_trn2v")]
-visible = false
 
 [connection signal="mouse_entered" from="Camera2D/LeftCollider" to="Camera2D" method="_on_left_collider_mouse_entered"]
 [connection signal="mouse_exited" from="Camera2D/LeftCollider" to="Camera2D" method="_on_left_collider_mouse_exited"]

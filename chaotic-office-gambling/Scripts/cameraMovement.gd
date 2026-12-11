@@ -35,6 +35,5 @@ func _on_left_collider_mouse_exited() -> void:
 #Checks if mouse is on right of screen
 func _on_right_collider_mouse_entered() -> void:
 	lookingRight = true
-	print('right')
 func _on_right_collider_mouse_exited() -> void:
 	lookingRight = false
