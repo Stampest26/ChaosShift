@@ -1,26 +1,19 @@
 [gd_scene format=3 uid="uid://bnfdstbfs63f"]
 
 [ext_resource type="Script" uid="uid://bh1t6a5hxcbw8" path="res://Scripts/game_manager.gd" id="1_h2yge"]
-[ext_resource type="Texture2D" uid="uid://c22psnaouq31f" path="res://Actual Sprites/PlaceHolder Sprites/Office(Bent).png" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://c22psnaouq31f" path="res://Sprites/Office(Bent).png" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://coyay0juwonc2" path="res://Scripts/cameraMovement.gd" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://bj00nhpjjjp65" path="res://Scripts/player_input_manager.gd" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://tspgjw0bmcjj" path="res://Scenes/rose.tscn" id="4_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://dr41jqtqj2bh6" path="res://Actual Sprites/PlaceHolder Sprites/Cup Sprite (1).png" id="4_50glp"]
-[ext_resource type="Texture2D" uid="uid://b0t63iuv8cs1u" path="res://Actual Sprites/PlaceHolder Sprites/Single Paper Sprite.png" id="5_h1m7h"]
-[ext_resource type="Texture2D" uid="uid://d01cnwb626ofb" path="res://Actual Sprites/PlaceHolder Sprites/Cursor Sprite (1).png" id="5_jw32o"]
+[ext_resource type="Texture2D" uid="uid://dr41jqtqj2bh6" path="res://Sprites/Cup Sprite (1).png" id="4_50glp"]
+[ext_resource type="Texture2D" uid="uid://d01cnwb626ofb" path="res://Sprites/Cursor Sprite (1).png" id="5_jw32o"]
 [ext_resource type="PackedScene" uid="uid://br5sjem7rc5b2" path="res://Scenes/water_cooler.tscn" id="6_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://dbr218u5sriw" path="res://Scenes/computer_ovr_lay.tscn" id="7_trn2v"]
-[ext_resource type="Texture2D" uid="uid://dqfa35wb4kgyt" path="res://Actual Sprites/PlaceHolder Sprites/computer.png" id="10_4kpch"]
-[ext_resource type="PackedScene" uid="uid://u5wumv4c0sb" path="res://door.tscn" id="10_bmxlf"]
-[ext_resource type="Script" uid="uid://d0ld32fwhg53d" path="res://Scenes/computerobj.gd" id="11_grg3l"]
-[ext_resource type="PackedScene" uid="uid://bdqgi58s6s4lq" path="res://paper_stack.tscn" id="13_frkhe"]
-[ext_resource type="PackedScene" uid="uid://d2us763ya8lv2" path="res://Shredder.tscn" id="14_1p5hy"]
+[ext_resource type="Texture2D" uid="uid://dqfa35wb4kgyt" path="res://Sprites/computer.png" id="10_4kpch"]
+[ext_resource type="Script" uid="uid://d0ld32fwhg53d" path="res://Scripts/computerobj.gd" id="11_grg3l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dojnb"]
-size = Vector2(88, 647)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1m7h"]
-size = Vector2(89, 647)
+size = Vector2(168, 647)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_told4"]
 radius = 25.019993
@@ -37,22 +30,16 @@ texture = ExtResource("1_ig7tw")
 [node name="GameManager" type="Node2D" parent="." unique_id=705769079]
 script = ExtResource("1_h2yge")
 
-[node name="Difficulty Tick" type="Timer" parent="GameManager" unique_id=1682322118]
-wait_time = 10.0
-autostart = true
-ignore_time_scale = true
-
 [node name="PlayerInputManager" type="Node2D" parent="." unique_id=2035328240 node_paths=PackedStringArray("Cursor", "CursorImage")]
 script = ExtResource("2_lquwl")
 Cursor = NodePath("../Cursor")
 CursorImage = NodePath("../Cursor/CursorImage")
 CupSprite = ExtResource("4_50glp")
-PaperSprite = ExtResource("5_h1m7h")
 CursorSprite = ExtResource("5_jw32o")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1371491240]
 script = ExtResource("2_0xm2m")
-scrollSpeed = 400.0
+scrollSpeed = 300.0
 maxDistance = 1240.0
 
 [node name="LeftCollider" type="Area2D" parent="Camera2D" unique_id=137741008]
@@ -61,7 +48,7 @@ collision_layer = 4
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/LeftCollider" unique_id=574610539]
-position = Vector2(34, -1.5)
+position = Vector2(74, -1.5)
 shape = SubResource("RectangleShape2D_dojnb")
 
 [node name="RightCollider" type="Area2D" parent="Camera2D" unique_id=221392570]
@@ -70,8 +57,8 @@ collision_layer = 4
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/RightCollider" unique_id=1285978517]
-position = Vector2(113.5, -1.5)
-shape = SubResource("RectangleShape2D_h1m7h")
+position = Vector2(74, -1.5)
+shape = SubResource("RectangleShape2D_dojnb")
 
 [node name="Rose" parent="." unique_id=1650330931 instance=ExtResource("4_1bvp3")]
 position = Vector2(370, -71)
@@ -97,8 +84,8 @@ texture = ExtResource("5_jw32o")
 [node name="ComputerOvrLay" parent="." unique_id=1349595848 instance=ExtResource("7_trn2v")]
 
 [node name="Computer" type="Sprite2D" parent="." unique_id=2018640118]
-position = Vector2(-96.999985, -162)
-scale = Vector2(1.3735632, 1.3075314)
+position = Vector2(-58.499985, -143.375)
+scale = Vector2(1.1522989, 1.1516736)
 texture = ExtResource("10_4kpch")
 
 [node name="Area2D" type="Area2D" parent="Computer" unique_id=2021169730 node_paths=PackedStringArray("CompOverlay")]
@@ -112,21 +99,7 @@ position = Vector2(4.368187, 12.045601)
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_nrtow")
 
-[node name="Door" parent="." unique_id=1795744225 instance=ExtResource("10_bmxlf")]
-position = Vector2(1208, -55)
-
-[node name="Paper Stack" parent="." unique_id=1850159499 instance=ExtResource("13_frkhe")]
-position = Vector2(-1015, 76)
-monitoring = false
-
-[node name="Shredder" parent="." unique_id=352414417 instance=ExtResource("14_1p5hy")]
-position = Vector2(-527, 56)
-scale = Vector2(0.2, 0.2)
-
-[connection signal="timeout" from="GameManager/Difficulty Tick" to="GameManager" method="_on_difficulty_tick_timeout"]
 [connection signal="mouse_entered" from="Camera2D/LeftCollider" to="Camera2D" method="_on_left_collider_mouse_entered"]
 [connection signal="mouse_exited" from="Camera2D/LeftCollider" to="Camera2D" method="_on_left_collider_mouse_exited"]
 [connection signal="mouse_entered" from="Camera2D/RightCollider" to="Camera2D" method="_on_right_collider_mouse_entered"]
 [connection signal="mouse_exited" from="Camera2D/RightCollider" to="Camera2D" method="_on_right_collider_mouse_exited"]
-[connection signal="completed_task" from="Paper Stack" to="GameManager" method="_on_paper_stack_completed_task"]
-[connection signal="failed_task" from="Paper Stack" to="GameManager" method="_on_paper_stack_failed_task"]
