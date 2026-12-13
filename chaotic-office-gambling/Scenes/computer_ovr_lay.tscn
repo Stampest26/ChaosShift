@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dbr218u5sriw"]
 
 [ext_resource type="Script" uid="uid://camrcf2gwhwc8" path="res://Scripts/computer_ovr_lay.gd" id="1_j8tun"]
-[ext_resource type="FontFile" uid="uid://b565ba44pj6fp" path="res://Sprites/PixelOperator.ttf" id="2_h0ib2"]
-[ext_resource type="Texture2D" uid="uid://ca7mfir35geif" path="res://Sprites/folder.png" id="3_hga7n"]
-[ext_resource type="Texture2D" uid="uid://c6yx2v523t0gy" path="res://Sprites/customerservice.png" id="4_j6kst"]
-[ext_resource type="Texture2D" uid="uid://dew80uatx2if6" path="res://Sprites/blackjacklogo.png" id="5_aj8wg"]
+[ext_resource type="FontFile" uid="uid://b565ba44pj6fp" path="res://Actual Sprites/PlaceHolder Sprites/PixelOperator.ttf" id="2_h0ib2"]
+[ext_resource type="Texture2D" uid="uid://ca7mfir35geif" path="res://Actual Sprites/PlaceHolder Sprites/folder.png" id="3_hga7n"]
+[ext_resource type="Texture2D" uid="uid://c6yx2v523t0gy" path="res://Actual Sprites/PlaceHolder Sprites/customerservice.png" id="4_j6kst"]
+[ext_resource type="Texture2D" uid="uid://dew80uatx2if6" path="res://Actual Sprites/PlaceHolder Sprites/blackjacklogo.png" id="5_aj8wg"]
 [ext_resource type="Script" uid="uid://dlae4206kjlk7" path="res://Scripts/files_view.gd" id="6_aj8wg"]
 [ext_resource type="Script" uid="uid://yoxbtamekcof" path="res://Scripts/blackjack_view.gd" id="6_j6kst"]
 
@@ -40,8 +40,16 @@ default_font = ExtResource("2_h0ib2")
 font = ExtResource("2_h0ib2")
 font_size = 27
 
+[sub_resource type="Theme" id="Theme_sb3d8"]
+default_font = ExtResource("2_h0ib2")
+default_font_size = 25
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d76ji"]
 bg_color = Color(0.017709728, 0.08421972, 0.22283724, 1)
+
+[sub_resource type="Theme" id="Theme_aj8wg"]
+default_font = ExtResource("2_h0ib2")
+default_font_size = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hga7n"]
 bg_color = Color(0.043137256, 0.3647059, 0.16470589, 1)
@@ -255,6 +263,7 @@ layout_mode = 2
 [node name="FilesView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=613332028 node_paths=PackedStringArray("CashLabel", "RequestLabel", "BackBtn", "PathLabel", "FileGrid", "StatusLabel")]
 visible = false
 layout_mode = 2
+theme = SubResource("Theme_sb3d8")
 theme_override_constants/separation = 6
 script = ExtResource("6_aj8wg")
 CashLabel = NodePath("CashLabel")
@@ -303,6 +312,7 @@ autowrap_mode = 2
 [node name="BlackjackView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=1200519228 node_paths=PackedStringArray("CashLabel", "BetLabel", "DealerLabel", "DealerCards", "PlayerLabel", "PlayerCards", "StatusLabel", "BetDownBtn", "DealBtn", "BetUpBtn", "AllInBtn", "HitBtn", "StandBtn", "DoubleBtn")]
 visible = false
 layout_mode = 2
+theme = SubResource("Theme_aj8wg")
 script = ExtResource("6_j6kst")
 CashLabel = NodePath("CashRow/CashLabel")
 BetLabel = NodePath("CashRow/BetLabel")

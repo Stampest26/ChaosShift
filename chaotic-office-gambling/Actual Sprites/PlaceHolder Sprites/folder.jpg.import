@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbjoqin4th1n5"
-path="res://.godot/imported/folder.jpg-e4d4c9026b4b55986b9683de05f29fb8.ctex"
+path="res://.godot/imported/folder.jpg-2956107db3192957e66516f631ea827f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/folder.jpg"
-dest_files=["res://.godot/imported/folder.jpg-e4d4c9026b4b55986b9683de05f29fb8.ctex"]
+source_file="res://Actual Sprites/PlaceHolder Sprites/folder.jpg"
+dest_files=["res://.godot/imported/folder.jpg-2956107db3192957e66516f631ea827f.ctex"]
 
 [params]
 

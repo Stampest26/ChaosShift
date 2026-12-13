@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://bnfdstbfs63f"]
 
 [ext_resource type="Script" uid="uid://bh1t6a5hxcbw8" path="res://Scripts/game_manager.gd" id="1_h2yge"]
-[ext_resource type="Texture2D" uid="uid://c22psnaouq31f" path="res://Sprites/Office(Bent).png" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://c22psnaouq31f" path="res://Actual Sprites/PlaceHolder Sprites/Office(Bent).png" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://coyay0juwonc2" path="res://Scripts/cameraMovement.gd" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://bj00nhpjjjp65" path="res://Scripts/player_input_manager.gd" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://tspgjw0bmcjj" path="res://Scenes/rose.tscn" id="4_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://dr41jqtqj2bh6" path="res://Sprites/Cup Sprite (1).png" id="4_50glp"]
-[ext_resource type="Texture2D" uid="uid://d01cnwb626ofb" path="res://Sprites/Cursor Sprite (1).png" id="5_jw32o"]
+[ext_resource type="Texture2D" uid="uid://dr41jqtqj2bh6" path="res://Actual Sprites/PlaceHolder Sprites/Cup Sprite (1).png" id="4_50glp"]
+[ext_resource type="Texture2D" uid="uid://d01cnwb626ofb" path="res://Actual Sprites/PlaceHolder Sprites/Cursor Sprite (1).png" id="5_jw32o"]
 [ext_resource type="PackedScene" uid="uid://br5sjem7rc5b2" path="res://Scenes/water_cooler.tscn" id="6_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://dbr218u5sriw" path="res://Scenes/computer_ovr_lay.tscn" id="7_trn2v"]
-[ext_resource type="Texture2D" uid="uid://dqfa35wb4kgyt" path="res://Sprites/computer.png" id="10_4kpch"]
+[ext_resource type="Texture2D" uid="uid://dqfa35wb4kgyt" path="res://Actual Sprites/PlaceHolder Sprites/computer.png" id="10_4kpch"]
 [ext_resource type="Script" uid="uid://d0ld32fwhg53d" path="res://Scripts/computerobj.gd" id="11_grg3l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dojnb"]
@@ -19,7 +19,7 @@ size = Vector2(168, 647)
 radius = 25.019993
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nrtow"]
-size = Vector2(323.05444, 186.99359)
+size = Vector2(265.66687, 219.83258)
 
 [node name="Main" type="Node2D" unique_id=519082967]
 
@@ -88,15 +88,13 @@ position = Vector2(-58.499985, -143.375)
 scale = Vector2(1.1522989, 1.1516736)
 texture = ExtResource("10_4kpch")
 
-[node name="Area2D" type="Area2D" parent="Computer" unique_id=2021169730 node_paths=PackedStringArray("CompOverlay")]
+[node name="Area2D" type="Area2D" parent="Computer" unique_id=2021169730]
 monitoring = false
 script = ExtResource("11_grg3l")
-CompOverlay = NodePath("../../ComputerOvrLay")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Computer/Area2D" unique_id=1011723568]
-visible = false
-position = Vector2(4.368187, 12.045601)
-scale = Vector2(1.0000001, 1.0000001)
+position = Vector2(-16.110268, 1.1939087)
+scale = Vector2(1.0000001, 1.0000004)
 shape = SubResource("RectangleShape2D_nrtow")
 
 [connection signal="mouse_entered" from="Camera2D/LeftCollider" to="Camera2D" method="_on_left_collider_mouse_entered"]

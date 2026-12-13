@@ -21,15 +21,17 @@ var deck := []
 var playerHand := []
 var dealerHand := []
 var currentBet := 20
-var fallbackCash := 50
 var roundActive := false
 
 func _ready() -> void:
 	GameMan = get_tree().current_scene.find_child("GameManager", true, false)
 	if !GameMan and has_node("/root/GameManager"):
 		GameMan = get_node("/root/GameManager")
-	if GameMan and "dollhair" in GameMan and GameMan.dollhair == 0:
-		GameMan.dollhair = 50
+	if !get_tree().root.has_meta("shared_dollhair"):
+		var startCash := 50
+		if GameMan and "dollhair" in GameMan and GameMan.dollhair > 0:
+			startCash = GameMan.dollhair
+		get_tree().root.set_meta("shared_dollhair", startCash)
 	
 	BetDownBtn.pressed.connect(func(): change_bet(-10))
 	BetUpBtn.pressed.connect(func(): change_bet(10))
@@ -63,24 +65,42 @@ func on_visibility_changed() -> void:
 			PlayerLabel.text = "YOUR HAND: 0"
 			DealerLabel.text = "DEALER: ?"
 
+func find_game_manager() -> Node:
+	if GameMan and is_instance_valid(GameMan):
+		return GameMan
+	var root = get_tree().current_scene
+	if root:
+		GameMan = root.find_child("GameManager", true, false)
+		if !GameMan:
+			GameMan = root.find_child("*GameMan*", true, false)
+	if !GameMan and has_node("/root/GameManager"):
+		GameMan = get_node("/root/GameManager")
+	return GameMan
+
 func get_dollhair() -> int:
-	if GameMan and "dollhair" in GameMan:
-		return GameMan.dollhair
-	return fallbackCash
+	var gm = find_game_manager()
+	if gm and "dollhair" in gm:
+		return gm.dollhair
+	if !get_tree().root.has_meta("shared_dollhair"):
+		get_tree().root.set_meta("shared_dollhair", 50)
+	return get_tree().root.get_meta("shared_dollhair")
 
 func add_dollhair(amount : int) -> void:
-	if GameMan and "dollhair" in GameMan:
-		GameMan.dollhair += amount
+	var gm = find_game_manager()
+	if gm and "dollhair" in gm:
+		gm.dollhair += amount
 	else:
-		fallbackCash += amount
+		var cur = get_dollhair()
+		get_tree().root.set_meta("shared_dollhair", cur + amount)
 	update_cash_ui()
 
 func update_cash_ui() -> void:
 	var cash = get_dollhair()
-	if cash >= 10 and currentBet > cash:
-		currentBet = cash
-	elif cash < 10:
-		currentBet = max(0, cash)
+	if !roundActive:
+		if cash >= 10 and currentBet > cash:
+			currentBet = cash
+		elif cash < 10:
+			currentBet = max(0, cash)
 	CashLabel.text = "DOLLHAIRS: $" + str(cash)
 	BetLabel.text = "BET: $" + str(currentBet)
 	
@@ -165,6 +185,7 @@ func start_round() -> void:
 	if currentBet <= 0:
 		currentBet = min(10, cash)
 	
+	roundActive = true
 	add_dollhair(-currentBet)
 	build_deck()
 	playerHand = [deck.pop_back(), deck.pop_back()]
