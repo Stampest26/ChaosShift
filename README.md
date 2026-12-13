@@ -1,6 +1,6 @@
 # GamblersJamGame
 
-##Description:
+## Description:
 
 The pressure is on! 
 
@@ -8,7 +8,7 @@ Play as an office worker that must make as many dollhairs as possible in your ch
 
 Use the mouse to move around the room (try bringing it to the sides of your screen) and interact with items to complete tasks to earn dollhairs and play more Blackjack!
 
-##Hints
+## Hints
 
 Boss - Don't be rude and don't let her catch you gambling!
 
@@ -22,7 +22,7 @@ Rose - water him
 
 
 
-##Credits:
+## Credits:
 Pixel art poker chips. Casino chips lucky - Anna Malykh (Vecteezy)
 
 A Pixel Art Customer Service Free Vector - giggle apin (Vecteezy)
