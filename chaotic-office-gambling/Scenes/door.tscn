@@ -1,28 +1,48 @@
-[gd_scene format=3 uid="uid://7wp12dy8l87d"]
+[gd_scene format=3 uid="uid://u5wumv4c0sb"]
 
 [ext_resource type="Script" uid="uid://i41nfkj5jmah" path="res://Scripts/door.gd" id="1_v6xrn"]
-[ext_resource type="Texture2D" uid="uid://d3l54cjsxnvgn" path="res://Sprites/Door Sprite (1).png" id="2_0phs7"]
-[ext_resource type="Texture2D" uid="uid://byquic4ympekp" path="res://Sprites/Door Sprite.png" id="2_50cdl"]
-[ext_resource type="Texture2D" uid="uid://iu34u08j1d2t" path="res://Sprites/Boss Sprite.png" id="4_50cdl"]
-[ext_resource type="Texture2D" uid="uid://dh6i0fuk8hdfb" path="res://Sprites/Coworker Sprite.png" id="5_4xadh"]
-[ext_resource type="Texture2D" uid="uid://cpo21rov31ri5" path="res://Sprites/Janitor Sprite.png" id="6_6hwww"]
+[ext_resource type="Texture2D" uid="uid://bp0ow3jhj2xf4" path="res://Actual Sprites/IMG_8798.png" id="2_6hwww"]
+[ext_resource type="Texture2D" uid="uid://cj4patpfnxasu" path="res://Actual Sprites/IMG_8846.png" id="2_fcdbd"]
+[ext_resource type="Texture2D" uid="uid://ccm56dvs5jg8p" path="res://Actual Sprites/IMG_8848 (1).png" id="3_d8qbc"]
+[ext_resource type="Texture2D" uid="uid://8vhpqvntmhid" path="res://Actual Sprites/IMG_8799.png" id="3_v1oua"]
+[ext_resource type="Texture2D" uid="uid://b6lxre1h5ys1a" path="res://Actual Sprites/IMG_8840.png" id="4_xmy4h"]
+[ext_resource type="AudioStream" uid="uid://clslwcrv3tu6r" path="res://Office Chaos/DoorSlam.mp3" id="5_fcdbd"]
+[ext_resource type="AudioStream" uid="uid://bqo4o2bsf0eem" path="res://Office Chaos/DoorOpen.mp3" id="6_d8qbc"]
+[ext_resource type="AudioStream" uid="uid://dapppeoahntxf" path="res://Office Chaos/Office Chaos/BossLeaving.mp3" id="7_xmy4h"]
+[ext_resource type="AudioStream" uid="uid://d1sbw5h24k5mm" path="res://Office Chaos/CoworkerLeaving.mp3" id="8_pjbwk"]
+[ext_resource type="AudioStream" uid="uid://bi2vwvnh70avs" path="res://Office Chaos/JanitorLeaving.mp3" id="9_kte7p"]
+[ext_resource type="AudioStream" uid="uid://ddrmod2daopse" path="res://Office Chaos/Office Chaos/Boss.mp3" id="10_jfrpf"]
+[ext_resource type="AudioStream" uid="uid://bfnbf5uc2y0pq" path="res://Office Chaos/Coworker.mp3" id="11_jg5ow"]
+[ext_resource type="AudioStream" uid="uid://covo8wedq1xm6" path="res://Office Chaos/Janitor.mp3" id="12_dur4n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_told4"]
 size = Vector2(256, 441)
 
-[node name="Door" type="Area2D" unique_id=1795744225 node_paths=PackedStringArray("DoorSprite", "PersonSprite")]
+[node name="Door" type="Area2D" unique_id=1795744225 node_paths=PackedStringArray("PersonSprite")]
 collision_mask = 4
 script = ExtResource("1_v6xrn")
-openDoorTexture = ExtResource("2_50cdl")
-closedDoorTexture = ExtResource("2_0phs7")
-DoorSprite = NodePath("DoorSprite")
 PersonSprite = NodePath("PersonSprite")
-bossSprite = ExtResource("4_50cdl")
-coworkerSprite = ExtResource("5_4xadh")
-janitorSprite = ExtResource("6_6hwww")
+bossSprite = ExtResource("2_fcdbd")
+coworkerSprite = ExtResource("3_d8qbc")
+janitorSprite = ExtResource("4_xmy4h")
+doorShutAudio = ExtResource("5_fcdbd")
+doorOpenAudio = ExtResource("6_d8qbc")
+bossLeavingAudio = ExtResource("7_xmy4h")
+coworkerLeavingAudio = ExtResource("8_pjbwk")
+janitorLeavingAudio = ExtResource("9_kte7p")
+bossArrivingAudio = ExtResource("10_jfrpf")
+coworkerArrivingAudio = ExtResource("11_jg5ow")
+janitorArrivingAudio = ExtResource("12_dur4n")
 
-[node name="DoorSprite" type="Sprite2D" parent="." unique_id=260604526]
-texture = ExtResource("2_0phs7")
+[node name="OpenDoor" type="Sprite2D" parent="." unique_id=765055343]
+visible = false
+position = Vector2(56, -26)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_6hwww")
+
+[node name="ClosedDoor" type="Sprite2D" parent="." unique_id=260604526]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_v1oua")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719221400]
 position = Vector2(-1, 0.5)
@@ -35,10 +55,15 @@ autostart = true
 
 [node name="PersonSprite" type="Sprite2D" parent="." unique_id=1014167931]
 position = Vector2(1, 18)
-scale = Vector2(0.9, 0.9)
+scale = Vector2(0.4, 0.4)
 
 [node name="PersonEventTimer" type="Timer" parent="." unique_id=220032976]
+wait_time = 5.0
 one_shot = true
+
+[node name="DoorAudio" type="AudioStreamPlayer2D" parent="." unique_id=47570002]
+
+[node name="PersonAudio" type="AudioStreamPlayer2D" parent="." unique_id=1485259558]
 
 [connection signal="timeout" from="DoorEvent" to="." method="_on_door_event_timeout"]
 [connection signal="timeout" from="PersonEventTimer" to="." method="_on_person_event_timer_timeout"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bfnbf5uc2y0pq"
+path="res://.godot/imported/Coworker.mp3-cf14d4143a2308160dd822e1602867af.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/Coworker.mp3"
+dest_files=["res://.godot/imported/Coworker.mp3-cf14d4143a2308160dd822e1602867af.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

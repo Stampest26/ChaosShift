@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://clslwcrv3tu6r"
+path="res://.godot/imported/DoorSlam.mp3-a2722cf4dd9a4c9792cba3e9517e1d12.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/DoorSlam.mp3"
+dest_files=["res://.godot/imported/DoorSlam.mp3-a2722cf4dd9a4c9792cba3e9517e1d12.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

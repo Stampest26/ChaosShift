@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bdqgi58s6s4lq"]
 
-[ext_resource type="Script" uid="uid://b68oajkg8a7po" path="res://paper_stack.gd" id="1_om7qk"]
-[ext_resource type="Texture2D" uid="uid://m2jksdijhu7n" path="res://Actual Sprites/PlaceHolder Sprites/Paper Amt.png" id="2_bj5k7"]
+[ext_resource type="Script" uid="uid://b68oajkg8a7po" path="res://Scripts/paper_stack.gd" id="1_i4nf1"]
+[ext_resource type="Texture2D" uid="uid://bhb2oow6bivsq" path="res://Actual Sprites/IMG_8810.png" id="2_i4nf1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xj1io"]
 size = Vector2(593, 688)
@@ -9,13 +9,13 @@ size = Vector2(593, 688)
 [node name="Paper Stack" type="Area2D" unique_id=1850159499]
 scale = Vector2(0.3, 0.3)
 collision_mask = 0
-script = ExtResource("1_om7qk")
+script = ExtResource("1_i4nf1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1427789535]
 shape = SubResource("RectangleShape2D_xj1io")
 
 [node name="Papers" type="Sprite2D" parent="." unique_id=877785012]
-texture = ExtResource("2_bj5k7")
+texture = ExtResource("2_i4nf1")
 flip_h = true
 hframes = 4
 

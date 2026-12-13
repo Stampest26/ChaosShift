@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dapppeoahntxf"
+path="res://.godot/imported/BossLeaving.mp3-e6f589d27bafdea612076c45505e6f46.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/Office Chaos/BossLeaving.mp3"
+dest_files=["res://.godot/imported/BossLeaving.mp3-e6f589d27bafdea612076c45505e6f46.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

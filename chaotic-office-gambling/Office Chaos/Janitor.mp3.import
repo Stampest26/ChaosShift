@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://covo8wedq1xm6"
+path="res://.godot/imported/Janitor.mp3-f3e9548aca023a8d5dba7d554fbe81fa.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/Janitor.mp3"
+dest_files=["res://.godot/imported/Janitor.mp3-f3e9548aca023a8d5dba7d554fbe81fa.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

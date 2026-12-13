@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bw3i1fg3pfjcu"
+path="res://.godot/imported/JanitorDeath.mp3-3a33dd6387156672defd5ad6d44648a6.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/Office Chaos/JanitorDeath.mp3"
+dest_files=["res://.godot/imported/JanitorDeath.mp3-3a33dd6387156672defd5ad6d44648a6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

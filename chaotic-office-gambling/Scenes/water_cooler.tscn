@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://br5sjem7rc5b2"]
 
 [ext_resource type="Script" uid="uid://cp16t7cn368yp" path="res://Scripts/water_cooler.gd" id="1_fh6ig"]
-[ext_resource type="Texture2D" uid="uid://cil407kkfv4kf" path="res://Actual Sprites/PlaceHolder Sprites/Water Cooler.png" id="2_8cu76"]
+[ext_resource type="Texture2D" uid="uid://c88w7el74vkeo" path="res://Actual Sprites/IMG_8851.png" id="2_fh6ig"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_told4"]
-size = Vector2(332, 680)
+size = Vector2(344, 1122)
 
 [node name="WaterCooler" type="Area2D" unique_id=133356165]
 collision_mask = 0
 script = ExtResource("1_fh6ig")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=561639857]
-position = Vector2(-1, 1)
+position = Vector2(-7, -1)
 shape = SubResource("RectangleShape2D_told4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1703584130]
-texture = ExtResource("2_8cu76")
+texture = ExtResource("2_fh6ig")
 flip_h = true

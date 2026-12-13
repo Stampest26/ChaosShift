@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://g46drnrswe6n"
+path="res://.godot/imported/BossLose.mp3-fd39b6349ba13ca401d51a4e494b032a.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/Office Chaos/BossLose.mp3"
+dest_files=["res://.godot/imported/BossLose.mp3-fd39b6349ba13ca401d51a4e494b032a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

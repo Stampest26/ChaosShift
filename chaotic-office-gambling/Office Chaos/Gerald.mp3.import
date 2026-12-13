@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b021yv0dmp8j8"
+path="res://.godot/imported/Gerald.mp3-235a4e44f4348c3c1121ad9b698c4d85.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/Gerald.mp3"
+dest_files=["res://.godot/imported/Gerald.mp3-235a4e44f4348c3c1121ad9b698c4d85.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

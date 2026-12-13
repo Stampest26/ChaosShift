@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dy8noe7butj8b"
-path="res://.godot/imported/customerservice.jpg-12cf84f8a10d61aa8c1adbbe6d5a7392.ctex"
+path="res://.godot/imported/customerservice.jpg-cd50cfef8d0a746af4f3969b5e2b90ee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/customerservice.jpg"
-dest_files=["res://.godot/imported/customerservice.jpg-12cf84f8a10d61aa8c1adbbe6d5a7392.ctex"]
+source_file="res://Actual Sprites/PlaceHolder Sprites/customerservice.jpg"
+dest_files=["res://.godot/imported/customerservice.jpg-cd50cfef8d0a746af4f3969b5e2b90ee.ctex"]
 
 [params]
 

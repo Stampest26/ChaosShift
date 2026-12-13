@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://du85ko5m2ta5j"
+path="res://.godot/imported/DoorOpen.mp3-1caea83719bb8d2b8b40a6fb576eb56b.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/Office Chaos/DoorOpen.mp3"
+dest_files=["res://.godot/imported/DoorOpen.mp3-1caea83719bb8d2b8b40a6fb576eb56b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

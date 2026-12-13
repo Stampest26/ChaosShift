@@ -1,7 +1,8 @@
-[gd_scene format=3 uid="uid://tspgjw0bmcjj"]
+[gd_scene format=3 uid="uid://1akv1d0k54lm"]
 
 [ext_resource type="Script" uid="uid://c1mn2fjccb7id" path="res://Scripts/rose.gd" id="1_1oyv0"]
 [ext_resource type="Texture2D" uid="uid://w2y4wwja2v0y" path="res://Actual Sprites/IMG_8795.png" id="2_lniin"]
+[ext_resource type="AudioStream" uid="uid://csftsuitbe7vo" path="res://Office Chaos/RoseDecay.mp3" id="3_1oyv0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lgi2m"]
 size = Vector2(593, 1229)
@@ -24,5 +25,8 @@ hframes = 4
 [node name="Timer" type="Timer" parent="." unique_id=2007055505]
 wait_time = 10.0
 autostart = true
+
+[node name="WhilterAudio" type="AudioStreamPlayer2D" parent="." unique_id=1546968540]
+stream = ExtResource("3_1oyv0")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

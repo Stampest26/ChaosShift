@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c7tnwi1gctulc"
+path="res://.godot/imported/RoseDeath.mp3-82578696a09b7eb3f97cd809995e8e30.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/RoseDeath.mp3"
+dest_files=["res://.godot/imported/RoseDeath.mp3-82578696a09b7eb3f97cd809995e8e30.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

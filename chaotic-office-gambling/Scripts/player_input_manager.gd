@@ -57,7 +57,8 @@ func interactWithItem(item):
 				HandHeldObject = "Paper"
 				CursorImage.texture = PaperSprite
 		"Shredder":
-			if HandHeldObject == "Paper":
+			if HandHeldObject == "Paper" and !item.isShredding:
+				item.shred()
 				HandHeldObject = "None"
 				CursorImage.texture = CursorSprite
 			

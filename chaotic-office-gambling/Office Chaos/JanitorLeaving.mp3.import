@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bi2vwvnh70avs"
+path="res://.godot/imported/JanitorLeaving.mp3-7b2ecaa98e3b07872deadc8fad48dd8d.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/JanitorLeaving.mp3"
+dest_files=["res://.godot/imported/JanitorLeaving.mp3-7b2ecaa98e3b07872deadc8fad48dd8d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

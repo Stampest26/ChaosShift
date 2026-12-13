@@ -2,14 +2,17 @@ extends Node2D
 
 @export var Dollhairs := 0 #Placeholder for when gambling is made
 @export var difficultyRamp : float
-func GameOver():
-	print("GameOver")
+func GameOver(death : String):
+	print("GameOver to" + death)
 
-func _on_paper_stack_failed_task() -> void:
-	Dollhairs -= 10
+func changeMoney(difference : float):
+	Dollhairs+=difference
+	print(Dollhairs)
 
+func _on_paper_stack_failed_task():
+	changeMoney(-10)
 func _on_paper_stack_completed_task() -> void:
-	Dollhairs += 10
+	changeMoney(10)
 
 
 func _on_difficulty_tick_timeout() -> void:

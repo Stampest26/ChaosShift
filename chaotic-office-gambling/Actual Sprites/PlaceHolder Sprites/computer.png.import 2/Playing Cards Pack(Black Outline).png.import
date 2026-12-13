@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1em3s3mxkte0"
-path="res://.godot/imported/Playing Cards Pack(Black Outline).png-93fb1c405b6cb85c6947887d568783dd.ctex"
+path="res://.godot/imported/Playing Cards Pack(Black Outline).png-486015cac46e8dac67a93a847ff7538c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/computer.png.import 2/Playing Cards Pack(Black Outline).png"
-dest_files=["res://.godot/imported/Playing Cards Pack(Black Outline).png-93fb1c405b6cb85c6947887d568783dd.ctex"]
+source_file="res://Actual Sprites/PlaceHolder Sprites/computer.png.import 2/Playing Cards Pack(Black Outline).png"
+dest_files=["res://.godot/imported/Playing Cards Pack(Black Outline).png-486015cac46e8dac67a93a847ff7538c.ctex"]
 
 [params]
 

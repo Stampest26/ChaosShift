@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b5jwmpvhm4r2w"
+path="res://.godot/imported/WaterPour.mp3-2d330956f76adece9a1899111ada3243.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/Office Chaos/WaterPour.mp3"
+dest_files=["res://.godot/imported/WaterPour.mp3-2d330956f76adece9a1899111ada3243.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

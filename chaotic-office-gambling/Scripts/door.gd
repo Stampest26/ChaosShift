@@ -3,6 +3,7 @@ extends Area2D
 #SCRIPT IS HEAVILY UNFINISHED DO NOT TOUCH
 
 var ItemName := "Door"
+var gm : Node
 
 var isDoorOpen := false
 
@@ -12,7 +13,18 @@ var isDoorOpen := false
 @export var coworkerSprite : Texture
 @export var janitorSprite : Texture
 
-var PaperStack = preload("res://paper_stack.tscn")
+@export var doorShutAudio : AudioStream
+@export var doorOpenAudio : AudioStream
+
+@export var bossLeavingAudio : AudioStream
+@export var coworkerLeavingAudio : AudioStream
+@export var janitorLeavingAudio : AudioStream
+
+@export var bossArrivingAudio : AudioStream
+@export var coworkerArrivingAudio : AudioStream
+@export var janitorArrivingAudio : AudioStream
+
+var PaperStack = preload("res://Scenes//paper_stack.tscn")
 
 var isBossAtDoor:bool
 var isCoWorkerAtDoor:bool
@@ -20,22 +32,22 @@ var isJanitorAtDoor
 
 func _ready():
 	change_door_state(false)
+	gm = get_node("/root/Main/GameManager")
+
 
 func _on_door_event_timeout() -> void:
 	if randf() > 0.33: #1/3 Odds
-		#Coworker
+		$PersonAudio.stream = coworkerArrivingAudio
 		print("CoWorkerHere")
 		isCoWorkerAtDoor = true
 		change_door_state(true) #Open Door
 		PersonSprite.texture = coworkerSprite
-		#playaudio
-		var newPaperStack = PaperStack.instantiate()
-		add_child(newPaperStack)
-		newPaperStack.global_position = Vector2(-1015,76)
 		$PersonEventTimer.start(3)
 	elif randf() > 0.33: 
 		isBossAtDoor = true
 		PersonSprite.texture = bossSprite
+		change_door_state(true)
+		$PersonAudio.stream = bossArrivingAudio
 		$PersonEventTimer.start(3)
 		
 	else:
@@ -43,8 +55,9 @@ func _on_door_event_timeout() -> void:
 		isJanitorAtDoor = true
 		change_door_state(true) #Open Door
 		PersonSprite.texture = janitorSprite
-		#PlayAudio
-		$PersonEventTimer.start(3)
+		$PersonAudio.stream = janitorArrivingAudio
+		$PersonEventTimer.start(6)
+	$PersonAudio.play()
 
 func invertDoorState():
 	change_door_state(!isDoorOpen)
@@ -56,14 +69,17 @@ func change_door_state(willOpen : bool):
 			PersonSprite.show()
 			$ClosedDoor.hide()
 			$OpenDoor.show()
+			$DoorAudio.stream = doorOpenAudio
+			$DoorAudio.play()
 	else:
 		if isDoorOpen:
 			isDoorOpen = false
 			PersonSprite.hide()
 			$OpenDoor.hide()
 			$ClosedDoor.show()
-		else:
-			print("Janitor Blocked")
+			$DoorAudio.stream = doorShutAudio
+			$DoorAudio.play()
+
 
 func clearDoorPerson():
 	isBossAtDoor = false
@@ -74,16 +90,22 @@ func clearDoorPerson():
 
 func _on_person_event_timer_timeout() -> void:
 	if isCoWorkerAtDoor:
-		#Audio of Coworker leaving
-		pass
+		if isDoorOpen:
+			var newPaperStack = PaperStack.instantiate()
+			add_child(newPaperStack)
+			newPaperStack.global_position = Vector2(-1015,76)
+			$PersonAudio.stream = coworkerLeavingAudio
+			$PersonAudio.play()
 	elif isBossAtDoor:
+		###PLACE HOLDER BOSS NEEDS SPECIAL STUFF
 		print("BossCame")
+		$PersonAudio.stream = bossLeavingAudio
 	elif isJanitorAtDoor:
 		if isDoorOpen:
-			print("GAME OVER")
+			gm.GameOver("janitor")
 		else:
-			print("Blocked")
-			pass
+			$PersonAudio.stream = janitorLeavingAudio
+			$PersonAudio.play()
 	else:
 		printerr("NO PERSON FOUND AT DOOR")
 	clearDoorPerson()

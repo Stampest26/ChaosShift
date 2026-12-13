@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://1630428pape4"
+path="res://.godot/imported/shreddingPaper.mp3-424f581a6ffefc16f91f5fe7e62f7d7f.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/Office Chaos/shreddingPaper.mp3"
+dest_files=["res://.godot/imported/shreddingPaper.mp3-424f581a6ffefc16f91f5fe7e62f7d7f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

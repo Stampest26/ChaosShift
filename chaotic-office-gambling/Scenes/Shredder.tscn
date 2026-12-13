@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://d2us763ya8lv2"]
 
-[ext_resource type="Script" uid="uid://br4sb3mphpqfk" path="res://Shredder.gd" id="1_foi2k"]
-[ext_resource type="Texture2D" uid="uid://bjwi37nkxu58x" path="res://Actual Sprites/PlaceHolder Sprites/Paper Shredder.png" id="2_27y4e"]
+[ext_resource type="Script" uid="uid://br4sb3mphpqfk" path="res://Scripts/Shredder.gd" id="1_wopib"]
+[ext_resource type="Texture2D" uid="uid://bjwi37nkxu58x" path="res://Actual Sprites/PlaceHolder Sprites/Paper Shredder.png" id="2_03xis"]
+[ext_resource type="AudioStream" uid="uid://dgh6sgnss2rfa" path="res://Office Chaos/shreddingPaper.mp3" id="3_03xis"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_told4"]
 size = Vector2(789, 915)
 
 [node name="Shredder" type="Area2D" unique_id=352414417]
-script = ExtResource("1_foi2k")
+script = ExtResource("1_wopib")
 
 [node name="PaperShredder" type="Sprite2D" parent="." unique_id=1527441049]
-texture = ExtResource("2_27y4e")
+texture = ExtResource("2_03xis")
 hframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1227839794]
@@ -19,5 +20,8 @@ shape = SubResource("RectangleShape2D_told4")
 
 [node name="Timer" type="Timer" parent="." unique_id=1267964171]
 wait_time = 3.0
+
+[node name="ShredderAudio" type="AudioStreamPlayer2D" parent="." unique_id=1710420211]
+stream = ExtResource("3_03xis")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

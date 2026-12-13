@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://6p8x4nlbblfi"
+path="res://.godot/imported/PaperGrab.mp3-9e6245072038673e5f68acb032b25cbb.mp3str"
+
+[deps]
+
+source_file="res://Office Chaos/Office Chaos/PaperGrab.mp3"
+dest_files=["res://.godot/imported/PaperGrab.mp3-9e6245072038673e5f68acb032b25cbb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

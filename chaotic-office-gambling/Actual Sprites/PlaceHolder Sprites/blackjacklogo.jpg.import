@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4qaj8vskojs7"
-path="res://.godot/imported/blackjacklogo.jpg-af0495958744e366100c785e577479fb.ctex"
+path="res://.godot/imported/blackjacklogo.jpg-27bd8621c1cbdbbe6699237b778c7881.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/blackjacklogo.jpg"
-dest_files=["res://.godot/imported/blackjacklogo.jpg-af0495958744e366100c785e577479fb.ctex"]
+source_file="res://Actual Sprites/PlaceHolder Sprites/blackjacklogo.jpg"
+dest_files=["res://.godot/imported/blackjacklogo.jpg-27bd8621c1cbdbbe6699237b778c7881.ctex"]
 
 [params]
 

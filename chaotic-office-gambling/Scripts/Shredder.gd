@@ -7,9 +7,9 @@ func shred():
 	$PaperShredder.frame = 1
 	isShredding = true
 	$Timer.start(1)
-	#Play Shredding sound
+	$ShredderAudio.play()
 
 
 func _on_timer_timeout() -> void:
 	isShredding = false
-	$PaperShredder.frame = 1
+	$PaperShredder.frame = 0
