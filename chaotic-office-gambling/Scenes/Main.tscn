@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://d01cnwb626ofb" path="res://Actual Sprites/PlaceHolder Sprites/Cursor Sprite (1).png" id="5_jw32o"]
 [ext_resource type="PackedScene" uid="uid://br5sjem7rc5b2" path="res://Scenes/water_cooler.tscn" id="6_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://dbr218u5sriw" path="res://Scenes/computer_ovr_lay.tscn" id="7_trn2v"]
-[ext_resource type="Texture2D" uid="uid://dqfa35wb4kgyt" path="res://Actual Sprites/PlaceHolder Sprites/computer.png" id="10_4kpch"]
+[ext_resource type="Texture2D" uid="uid://4ryytr63ju8c" path="res://Actual Sprites/computer.png" id="10_4kpch"]
 [ext_resource type="Script" uid="uid://d0ld32fwhg53d" path="res://Scripts/computerobj.gd" id="11_grg3l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dojnb"]
@@ -19,7 +19,7 @@ size = Vector2(168, 647)
 radius = 25.019993
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nrtow"]
-size = Vector2(265.66687, 219.83258)
+size = Vector2(678.1862, 853.3502)
 
 [node name="Main" type="Node2D" unique_id=519082967]
 
@@ -61,7 +61,7 @@ position = Vector2(74, -1.5)
 shape = SubResource("RectangleShape2D_dojnb")
 
 [node name="Rose" parent="." unique_id=1650330931 instance=ExtResource("4_1bvp3")]
-position = Vector2(370, -71)
+position = Vector2(323, -72)
 scale = Vector2(0.2, 0.2)
 monitoring = false
 
@@ -84,8 +84,8 @@ texture = ExtResource("5_jw32o")
 [node name="ComputerOvrLay" parent="." unique_id=1349595848 instance=ExtResource("7_trn2v")]
 
 [node name="Computer" type="Sprite2D" parent="." unique_id=2018640118]
-position = Vector2(-58.499985, -143.375)
-scale = Vector2(1.1522989, 1.1516736)
+position = Vector2(-154.50002, -149.27211)
+scale = Vector2(0.32939628, 0.312187)
 texture = ExtResource("10_4kpch")
 
 [node name="Area2D" type="Area2D" parent="Computer" unique_id=2021169730]
@@ -93,7 +93,7 @@ monitoring = false
 script = ExtResource("11_grg3l")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Computer/Area2D" unique_id=1011723568]
-position = Vector2(-16.110268, 1.1939087)
+position = Vector2(7.0200806, -4.6223145)
 scale = Vector2(1.0000001, 1.0000004)
 shape = SubResource("RectangleShape2D_nrtow")
 

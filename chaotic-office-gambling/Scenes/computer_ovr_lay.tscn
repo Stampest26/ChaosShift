@@ -203,7 +203,7 @@ offset_left = 92.0
 offset_top = 9.0
 offset_right = 143.0
 offset_bottom = 40.0
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 17
 text = "Power"
 
 [node name="Clock" type="Label" parent="UI/Desktop/Taskbar" unique_id=329450353]
