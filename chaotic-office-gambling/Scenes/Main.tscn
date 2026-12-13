@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://u5wumv4c0sb" path="res://Scenes/door.tscn" id="10_bmxlf"]
 [ext_resource type="Script" uid="uid://d0ld32fwhg53d" path="res://Scripts/computerobj.gd" id="11_grg3l"]
 [ext_resource type="PackedScene" uid="uid://d2us763ya8lv2" path="res://Scenes/Shredder.tscn" id="13_frkhe"]
+[ext_resource type="PackedScene" uid="uid://du0t8n82yorhs" path="res://gerald.tscn" id="14_1p5hy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dojnb"]
 size = Vector2(168, 647)
@@ -106,6 +107,16 @@ scale = Vector2(0.2, 0.2)
 
 [node name="Door" parent="." unique_id=1795744225 instance=ExtResource("10_bmxlf")]
 position = Vector2(1211, -39)
+
+[node name="Gerald" parent="." unique_id=1122098236 node_paths=PackedStringArray("leftSensor", "rightSensor", "camera") instance=ExtResource("14_1p5hy")]
+visible = false
+position = Vector2(-1205, -6.9999995)
+scale = Vector2(0.4, 0.4)
+collision_layer = 0
+collision_mask = 0
+leftSensor = NodePath("../Camera2D/LeftCollider")
+rightSensor = NodePath("../Camera2D/RightCollider")
+camera = NodePath("../Camera2D")
 
 [connection signal="mouse_entered" from="Camera2D/LeftCollider" to="Camera2D" method="_on_left_collider_mouse_entered"]
 [connection signal="mouse_exited" from="Camera2D/LeftCollider" to="Camera2D" method="_on_left_collider_mouse_exited"]

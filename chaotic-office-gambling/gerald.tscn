@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://du0t8n82yorhs"]
+
+[ext_resource type="Script" uid="uid://jppnwoyw0o55" path="res://gerald.gd" id="1_xhl07"]
+[ext_resource type="Texture2D" uid="uid://dovo0srtqasue" path="res://Actual Sprites/IMG_8808.png" id="2_bcvcq"]
+[ext_resource type="AudioStream" uid="uid://b021yv0dmp8j8" path="res://Office Chaos/Gerald.mp3" id="2_l4c0r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_told4"]
+size = Vector2(562, 1163)
+
+[node name="Gerald" type="Area2D" unique_id=1122098236]
+script = ExtResource("1_xhl07")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1481226909]
+position = Vector2(-5, 25.5)
+shape = SubResource("RectangleShape2D_told4")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1593655015]
+stream = ExtResource("2_l4c0r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2067544578]
+texture = ExtResource("2_bcvcq")
+
+[node name="Deadtime" type="Timer" parent="." unique_id=1045583415]
+one_shot = true
+
+[node name="Alivetime" type="Timer" parent="." unique_id=1061163513]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="Deadtime" to="." method="_on_deadtime_timeout"]
+[connection signal="timeout" from="Alivetime" to="." method="_on_alivetime_timeout"]
