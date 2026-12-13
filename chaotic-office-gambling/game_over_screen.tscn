@@ -7,6 +7,18 @@
 [ext_resource type="AudioStream" uid="uid://clslwcrv3tu6r" path="res://Office Chaos/DoorSlam.mp3" id="3_l4tlu"]
 [ext_resource type="AudioStream" uid="uid://cv2q64a47x0i1" path="res://Office Chaos/u_q2hb2391vb-thunder-clap-521194.mp3" id="3_tmhko"]
 [ext_resource type="AudioStream" uid="uid://c7tnwi1gctulc" path="res://Office Chaos/RoseDeath.mp3" id="4_akil3"]
+[ext_resource type="FontFile" uid="uid://dy2y88g1dmgta" path="res://Actual Sprites/PlaceHolder Sprites/Timeburner-xJB8.ttf" id="5_r1tj2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_a8h2w"]
+font = ExtResource("5_r1tj2")
+font_size = 220
+font_color = Color(0.71764046, 0.20760554, 0.19899148, 1)
+outline_size = 16
+outline_color = Color(0.7176471, 0.20784314, 0.2, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_346fj"]
+font = ExtResource("5_r1tj2")
+font_size = 30
 
 [node name="GameOverScreen" type="CanvasLayer" unique_id=103328547]
 process_mode = 3
@@ -23,14 +35,17 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="GAMEOVER text" type="Label" parent="." unique_id=1659093735]
-offset_right = 1148.0
-offset_bottom = 298.0
+offset_left = -39.0
+offset_top = 144.0
+offset_right = 1201.0
+offset_bottom = 470.0
 theme_type_variation = &"HeaderLarge"
 theme_override_colors/font_color = Color(0.6837239, 0, 0.1643998, 1)
 theme_override_colors/font_shadow_color = Color(0.29830498, 0.27422535, 0, 0)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 200
 text = "GAMEOVER"
+label_settings = SubResource("LabelSettings_a8h2w")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -39,15 +54,17 @@ offset_left = 772.0
 offset_top = 529.0
 offset_right = 1128.0
 offset_bottom = 628.0
+theme_override_fonts/font = ExtResource("5_r1tj2")
 theme_override_font_sizes/font_size = 70
 text = "Retry?"
 
 [node name="Reciept" type="Label" parent="." unique_id=1744834599]
-offset_left = 25.0
-offset_top = 303.0
-offset_right = 328.0
-offset_bottom = 522.0
+offset_left = 27.0
+offset_top = 403.0
+offset_right = 330.0
+offset_bottom = 622.0
 theme_override_font_sizes/font_size = 40
+label_settings = SubResource("LabelSettings_346fj")
 
 [node name="TypingSFX" type="AudioStreamPlayer2D" parent="." unique_id=2014701397]
 stream = ExtResource("2_2yv1s")
