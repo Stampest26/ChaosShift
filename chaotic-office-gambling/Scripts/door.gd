@@ -21,14 +21,17 @@ var isDoorOpen := false
 @export var janitorLeavingAudio : AudioStream
 
 @export var bossArrivingAudio : AudioStream
+@export var bossKnocking : AudioStream
 @export var coworkerArrivingAudio : AudioStream
 @export var janitorArrivingAudio : AudioStream
 
+
+
 var PaperStack = preload("res://Scenes//paper_stack.tscn")
 
-var isBossAtDoor:bool
-var isCoWorkerAtDoor:bool
-var isJanitorAtDoor
+var isBossAtDoor:= false
+var isCoWorkerAtDoor:= false
+var isJanitorAtDoor:= false
 
 func _ready():
 	change_door_state(false)
@@ -44,12 +47,15 @@ func _on_door_event_timeout() -> void:
 		PersonSprite.texture = coworkerSprite
 		$PersonEventTimer.start(3)
 	elif randf() > 0.33: 
-		isBossAtDoor = true
-		PersonSprite.texture = bossSprite
-		change_door_state(true)
-		$PersonAudio.stream = bossArrivingAudio
-		$PersonEventTimer.start(3)
-		
+		if isDoorOpen:
+			PersonSprite.texture = bossSprite
+			change_door_state(true)
+			$PersonAudio.stream = bossArrivingAudio
+			isBossAtDoor = true
+			$PersonEventTimer.start(3)
+		else:
+			$PersonAudio.stream = bossKnocking
+			$BossKnockTimer.start()
 	else:
 		print("JanitorHere")
 		isJanitorAtDoor = true
@@ -111,3 +117,11 @@ func _on_person_event_timer_timeout() -> void:
 	clearDoorPerson()
 	$DoorEvent.start()
 	
+
+
+func _on_boss_knock_timer_timeout() -> void:
+	PersonSprite.texture = bossSprite
+	change_door_state(true)
+	$PersonAudio.stream = bossArrivingAudio
+	isBossAtDoor = true
+	$PersonEventTimer.start(3)

@@ -31,6 +31,7 @@ texture = ExtResource("1_ig7tw")
 
 [node name="GameManager" type="Node2D" parent="." unique_id=705769079]
 script = ExtResource("1_h2yge")
+difficultyRamp = 0.1
 
 [node name="PlayerInputManager" type="Node2D" parent="." unique_id=2035328240 node_paths=PackedStringArray("Cursor", "CursorImage")]
 script = ExtResource("2_lquwl")
