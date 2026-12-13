@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://br5sjem7rc5b2" path="res://Scenes/water_cooler.tscn" id="6_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://dbr218u5sriw" path="res://Scenes/computer_ovr_lay.tscn" id="7_trn2v"]
 [ext_resource type="Texture2D" uid="uid://dqfa35wb4kgyt" path="res://Sprites/computer.png" id="10_4kpch"]
-[ext_resource type="Script" uid="uid://d0ld32fwhg53d" path="res://Scenes/computerobj.gd" id="11_grg3l"]
+[ext_resource type="Script" uid="uid://d0ld32fwhg53d" path="res://Scripts/computerobj.gd" id="11_grg3l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dojnb"]
 size = Vector2(168, 647)

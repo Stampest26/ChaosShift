@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://ca7mfir35geif" path="res://Sprites/folder.png" id="3_hga7n"]
 [ext_resource type="Texture2D" uid="uid://c6yx2v523t0gy" path="res://Sprites/customerservice.png" id="4_j6kst"]
 [ext_resource type="Texture2D" uid="uid://dew80uatx2if6" path="res://Sprites/blackjacklogo.png" id="5_aj8wg"]
-[ext_resource type="Script" uid="uid://yoxbtamekcof" path="res://Scenes/blackjack_view.gd" id="6_j6kst"]
+[ext_resource type="Script" uid="uid://yoxbtamekcof" path="res://Scripts/blackjack_view.gd" id="6_j6kst"]
 
 [sub_resource type="Theme" id="Theme_4kpch"]
 
@@ -251,7 +251,7 @@ layout_mode = 2
 [node name="FilesView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=613332028]
 layout_mode = 2
 
-[node name="BlackjackView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=1200519228 node_paths=PackedStringArray("CashLabel", "BetLabel", "DealerLabel", "DealerCards", "PlayerLabel", "PlayerCards", "StatusLabel", "BetDownBtn", "DealBtn", "BetUpBtn", "HitBtn", "StandBtn")]
+[node name="BlackjackView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=1200519228 node_paths=PackedStringArray("CashLabel", "BetLabel", "DealerLabel", "DealerCards", "PlayerLabel", "PlayerCards", "StatusLabel", "BetDownBtn", "DealBtn", "BetUpBtn", "AllInBtn", "HitBtn", "StandBtn", "DoubleBtn")]
 layout_mode = 2
 script = ExtResource("6_j6kst")
 CashLabel = NodePath("CashRow/CashLabel")
@@ -264,8 +264,10 @@ StatusLabel = NodePath("StatusLabel")
 BetDownBtn = NodePath("BetRow/BetDownBtn")
 DealBtn = NodePath("BetRow/DealBtn")
 BetUpBtn = NodePath("BetRow/BetUpBtn")
+AllInBtn = NodePath("BetRow/AllIn")
 HitBtn = NodePath("ActionRow/HitBtn")
 StandBtn = NodePath("ActionRow/StandBtn")
+DoubleBtn = NodePath("ActionRow/Double")
 
 [node name="CashRow" type="HBoxContainer" parent="UI/CompPanel/VBoxContainer/BlackjackView" unique_id=1591678347]
 layout_mode = 2
@@ -331,12 +333,12 @@ text = "+$10"
 layout_mode = 2
 text = "ALL IN"
 
-[node name="Double" type="Button" parent="UI/CompPanel/VBoxContainer/BlackjackView/BetRow" unique_id=2102098415]
-layout_mode = 2
-text = "DOUBLE"
-
 [node name="ActionRow" type="HBoxContainer" parent="UI/CompPanel/VBoxContainer/BlackjackView" unique_id=335390759]
 layout_mode = 2
+
+[node name="Double" type="Button" parent="UI/CompPanel/VBoxContainer/BlackjackView/ActionRow" unique_id=2102098415]
+layout_mode = 2
+text = "DOUBLE"
 
 [node name="HitBtn" type="Button" parent="UI/CompPanel/VBoxContainer/BlackjackView/ActionRow" unique_id=525528402]
 layout_mode = 2
