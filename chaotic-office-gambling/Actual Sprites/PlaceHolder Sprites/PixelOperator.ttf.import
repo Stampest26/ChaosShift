@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://b565ba44pj6fp"
-path="res://.godot/imported/PixelOperator.ttf-b8c6b6d89ea3abd76588c5a91ee54d06.fontdata"
+path="res://.godot/imported/PixelOperator.ttf-03d1d0be11897c1eac7c5f72959f52fc.fontdata"
 
 [deps]
 
-source_file="res://Sprites/PixelOperator.ttf"
-dest_files=["res://.godot/imported/PixelOperator.ttf-b8c6b6d89ea3abd76588c5a91ee54d06.fontdata"]
+source_file="res://Actual Sprites/PlaceHolder Sprites/PixelOperator.ttf"
+dest_files=["res://.godot/imported/PixelOperator.ttf-03d1d0be11897c1eac7c5f72959f52fc.fontdata"]
 
 [params]
 

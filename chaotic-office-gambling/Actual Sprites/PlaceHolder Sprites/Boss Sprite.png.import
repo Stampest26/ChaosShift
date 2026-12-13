@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c22psnaouq31f"
-path="res://.godot/imported/Office(Bent).png-1cc8fa3dc63b019c077c0db649e27f70.ctex"
+uid="uid://iu34u08j1d2t"
+path="res://.godot/imported/Boss Sprite.png-3f7dba64bf318aabf06c7cb75b8e1fab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Office(Bent).png"
-dest_files=["res://.godot/imported/Office(Bent).png-1cc8fa3dc63b019c077c0db649e27f70.ctex"]
+source_file="res://Actual Sprites/PlaceHolder Sprites/Boss Sprite.png"
+dest_files=["res://.godot/imported/Boss Sprite.png-3f7dba64bf318aabf06c7cb75b8e1fab.ctex"]
 
 [params]
 

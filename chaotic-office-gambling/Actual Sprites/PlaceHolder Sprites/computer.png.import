@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dh6i0fuk8hdfb"
-path="res://.godot/imported/Coworker Sprite.png-6c314144cd68a34d28b556960e3e7bea.ctex"
+uid="uid://dqfa35wb4kgyt"
+path="res://.godot/imported/computer.png-7eb967b8ef3bac3a40317cd1c301150a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Coworker Sprite.png"
-dest_files=["res://.godot/imported/Coworker Sprite.png-6c314144cd68a34d28b556960e3e7bea.ctex"]
+source_file="res://Actual Sprites/PlaceHolder Sprites/computer.png"
+dest_files=["res://.godot/imported/computer.png-7eb967b8ef3bac3a40317cd1c301150a.ctex"]
 
 [params]
 

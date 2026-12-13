@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bdqgi58s6s4lq"]
 
 [ext_resource type="Script" uid="uid://b68oajkg8a7po" path="res://paper_stack.gd" id="1_om7qk"]
-[ext_resource type="Texture2D" uid="uid://m2jksdijhu7n" path="res://Sprites/Paper Amt.png" id="2_bj5k7"]
+[ext_resource type="Texture2D" uid="uid://m2jksdijhu7n" path="res://Actual Sprites/PlaceHolder Sprites/Paper Amt.png" id="2_bj5k7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xj1io"]
 size = Vector2(593, 688)

@@ -3,10 +3,6 @@ extends Area2D
 #SCRIPT IS HEAVILY UNFINISHED DO NOT TOUCH
 
 var ItemName := "Door"
-@export var openDoorTexture : Texture
-@export var closedDoorTexture : Texture
-
-@export var DoorSprite :Sprite2D
 
 var isDoorOpen := false
 
@@ -21,6 +17,9 @@ var PaperStack = preload("res://paper_stack.tscn")
 var isBossAtDoor:bool
 var isCoWorkerAtDoor:bool
 var isJanitorAtDoor
+
+func _ready():
+	change_door_state(false)
 
 func _on_door_event_timeout() -> void:
 	if randf() > 0.33: #1/3 Odds
@@ -55,12 +54,14 @@ func change_door_state(willOpen : bool):
 		if !isDoorOpen:
 			isDoorOpen = true
 			PersonSprite.show()
-			DoorSprite.texture = openDoorTexture
+			$ClosedDoor.hide()
+			$OpenDoor.show()
 	else:
 		if isDoorOpen:
 			isDoorOpen = false
 			PersonSprite.hide()
-			DoorSprite.texture = closedDoorTexture
+			$OpenDoor.hide()
+			$ClosedDoor.show()
 		else:
 			print("Janitor Blocked")
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2iqcj6yqnaog"
-path="res://.godot/imported/Roses.png-d684e89108096fd0d54b2b894edd061f.ctex"
+uid="uid://d3l54cjsxnvgn"
+path="res://.godot/imported/Door Sprite (1).png-1b464585346a0cba6eadb72406a5cb69.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Roses.png"
-dest_files=["res://.godot/imported/Roses.png-d684e89108096fd0d54b2b894edd061f.ctex"]
+source_file="res://Actual Sprites/PlaceHolder Sprites/Door Sprite (1).png"
+dest_files=["res://.godot/imported/Door Sprite (1).png-1b464585346a0cba6eadb72406a5cb69.ctex"]
 
 [params]
 

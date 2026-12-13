@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://m2jksdijhu7n"
-path="res://.godot/imported/Paper Amt.png-2c6324b33e5433e2a313783870d7237e.ctex"
+uid="uid://dh6i0fuk8hdfb"
+path="res://.godot/imported/Coworker Sprite.png-c0be5dabf48d934dd0f0737433ff65ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Paper Amt.png"
-dest_files=["res://.godot/imported/Paper Amt.png-2c6324b33e5433e2a313783870d7237e.ctex"]
+source_file="res://Actual Sprites/PlaceHolder Sprites/Coworker Sprite.png"
+dest_files=["res://.godot/imported/Coworker Sprite.png-c0be5dabf48d934dd0f0737433ff65ae.ctex"]
 
 [params]
 

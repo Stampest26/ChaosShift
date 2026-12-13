@@ -1,28 +1,32 @@
 [gd_scene format=3 uid="uid://u5wumv4c0sb"]
 
 [ext_resource type="Script" uid="uid://i41nfkj5jmah" path="res://Scripts/door.gd" id="1_v6xrn"]
-[ext_resource type="Texture2D" uid="uid://d3l54cjsxnvgn" path="res://Sprites/Door Sprite (1).png" id="2_0phs7"]
-[ext_resource type="Texture2D" uid="uid://byquic4ympekp" path="res://Sprites/Door Sprite.png" id="2_50cdl"]
-[ext_resource type="Texture2D" uid="uid://iu34u08j1d2t" path="res://Sprites/Boss Sprite.png" id="4_50cdl"]
-[ext_resource type="Texture2D" uid="uid://dh6i0fuk8hdfb" path="res://Sprites/Coworker Sprite.png" id="5_4xadh"]
-[ext_resource type="Texture2D" uid="uid://cpo21rov31ri5" path="res://Sprites/Janitor Sprite.png" id="6_6hwww"]
+[ext_resource type="Texture2D" uid="uid://bp0ow3jhj2xf4" path="res://Actual Sprites/IMG_8798.png" id="2_6hwww"]
+[ext_resource type="Texture2D" uid="uid://8vhpqvntmhid" path="res://Actual Sprites/IMG_8799.png" id="3_v1oua"]
+[ext_resource type="Texture2D" uid="uid://iu34u08j1d2t" path="res://Actual Sprites/PlaceHolder Sprites/Boss Sprite.png" id="4_50cdl"]
+[ext_resource type="Texture2D" uid="uid://dh6i0fuk8hdfb" path="res://Actual Sprites/PlaceHolder Sprites/Coworker Sprite.png" id="5_4xadh"]
+[ext_resource type="Texture2D" uid="uid://cpo21rov31ri5" path="res://Actual Sprites/PlaceHolder Sprites/Janitor Sprite.png" id="6_6hwww"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_told4"]
 size = Vector2(256, 441)
 
-[node name="Door" type="Area2D" unique_id=1795744225 node_paths=PackedStringArray("DoorSprite", "PersonSprite")]
+[node name="Door" type="Area2D" unique_id=1795744225 node_paths=PackedStringArray("PersonSprite")]
 collision_mask = 4
 script = ExtResource("1_v6xrn")
-openDoorTexture = ExtResource("2_50cdl")
-closedDoorTexture = ExtResource("2_0phs7")
-DoorSprite = NodePath("DoorSprite")
 PersonSprite = NodePath("PersonSprite")
 bossSprite = ExtResource("4_50cdl")
 coworkerSprite = ExtResource("5_4xadh")
 janitorSprite = ExtResource("6_6hwww")
 
-[node name="DoorSprite" type="Sprite2D" parent="." unique_id=260604526]
-texture = ExtResource("2_0phs7")
+[node name="OpenDoor" type="Sprite2D" parent="." unique_id=765055343]
+visible = false
+position = Vector2(56, -26)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_6hwww")
+
+[node name="ClosedDoor" type="Sprite2D" parent="." unique_id=260604526]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_v1oua")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719221400]
 position = Vector2(-1, 0.5)

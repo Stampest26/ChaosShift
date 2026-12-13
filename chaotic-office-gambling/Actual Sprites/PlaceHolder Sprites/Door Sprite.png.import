@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpo21rov31ri5"
-path="res://.godot/imported/Janitor Sprite.png-61e11b0f43580cffccd7923d7815d17b.ctex"
+uid="uid://byquic4ympekp"
+path="res://.godot/imported/Door Sprite.png-dab06b3f82a2ed8400208372136c6ae5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Janitor Sprite.png"
-dest_files=["res://.godot/imported/Janitor Sprite.png-61e11b0f43580cffccd7923d7815d17b.ctex"]
+source_file="res://Actual Sprites/PlaceHolder Sprites/Door Sprite.png"
+dest_files=["res://.godot/imported/Door Sprite.png-dab06b3f82a2ed8400208372136c6ae5.ctex"]
 
 [params]
 

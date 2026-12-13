@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjwi37nkxu58x"
-path="res://.godot/imported/Paper Shredder.png-9b97d6e68a2ef89136126673ed412617.ctex"
+uid="uid://d01cnwb626ofb"
+path="res://.godot/imported/Cursor Sprite (1).png-e7b39214f06a10ebf7363cc5b5926cf4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Paper Shredder.png"
-dest_files=["res://.godot/imported/Paper Shredder.png-9b97d6e68a2ef89136126673ed412617.ctex"]
+source_file="res://Actual Sprites/PlaceHolder Sprites/Cursor Sprite (1).png"
+dest_files=["res://.godot/imported/Cursor Sprite (1).png-e7b39214f06a10ebf7363cc5b5926cf4.ctex"]
 
 [params]
 

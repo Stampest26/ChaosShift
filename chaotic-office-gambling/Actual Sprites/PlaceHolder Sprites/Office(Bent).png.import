@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cil407kkfv4kf"
-path="res://.godot/imported/Water Cooler.png-87923900d5be02cb9ee0a4ced2d7eb2b.ctex"
+uid="uid://c22psnaouq31f"
+path="res://.godot/imported/Office(Bent).png-5f61f43e93dba772e174e0cf5a9cc001.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Water Cooler.png"
-dest_files=["res://.godot/imported/Water Cooler.png-87923900d5be02cb9ee0a4ced2d7eb2b.ctex"]
+source_file="res://Actual Sprites/PlaceHolder Sprites/Office(Bent).png"
+dest_files=["res://.godot/imported/Office(Bent).png-5f61f43e93dba772e174e0cf5a9cc001.ctex"]
 
 [params]
 

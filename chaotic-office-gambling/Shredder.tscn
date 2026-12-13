@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d2us763ya8lv2"]
 
 [ext_resource type="Script" uid="uid://br4sb3mphpqfk" path="res://Shredder.gd" id="1_foi2k"]
-[ext_resource type="Texture2D" uid="uid://bjwi37nkxu58x" path="res://Sprites/Paper Shredder.png" id="2_27y4e"]
+[ext_resource type="Texture2D" uid="uid://bjwi37nkxu58x" path="res://Actual Sprites/PlaceHolder Sprites/Paper Shredder.png" id="2_27y4e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_told4"]
 size = Vector2(789, 915)

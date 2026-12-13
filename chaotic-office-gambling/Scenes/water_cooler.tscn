@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://br5sjem7rc5b2"]
 
 [ext_resource type="Script" uid="uid://cp16t7cn368yp" path="res://Scripts/water_cooler.gd" id="1_fh6ig"]
-[ext_resource type="Texture2D" uid="uid://cil407kkfv4kf" path="res://Sprites/Water Cooler.png" id="2_8cu76"]
+[ext_resource type="Texture2D" uid="uid://cil407kkfv4kf" path="res://Actual Sprites/PlaceHolder Sprites/Water Cooler.png" id="2_8cu76"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_told4"]
 size = Vector2(332, 680)
