@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://ca7mfir35geif" path="res://Sprites/folder.png" id="3_hga7n"]
 [ext_resource type="Texture2D" uid="uid://c6yx2v523t0gy" path="res://Sprites/customerservice.png" id="4_j6kst"]
 [ext_resource type="Texture2D" uid="uid://dew80uatx2if6" path="res://Sprites/blackjacklogo.png" id="5_aj8wg"]
+[ext_resource type="Script" uid="uid://dlae4206kjlk7" path="res://Scripts/files_view.gd" id="6_aj8wg"]
 [ext_resource type="Script" uid="uid://yoxbtamekcof" path="res://Scripts/blackjack_view.gd" id="6_j6kst"]
 
 [sub_resource type="Theme" id="Theme_4kpch"]
@@ -38,6 +39,9 @@ default_font = ExtResource("2_h0ib2")
 [sub_resource type="LabelSettings" id="LabelSettings_h1m7h"]
 font = ExtResource("2_h0ib2")
 font_size = 27
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d76ji"]
+bg_color = Color(0.017709728, 0.08421972, 0.22283724, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hga7n"]
 bg_color = Color(0.043137256, 0.3647059, 0.16470589, 1)
@@ -248,10 +252,56 @@ label_settings = SubResource("LabelSettings_h1m7h")
 [node name="SupportView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=21015611]
 layout_mode = 2
 
-[node name="FilesView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=613332028]
+[node name="FilesView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=613332028 node_paths=PackedStringArray("CashLabel", "RequestLabel", "BackBtn", "PathLabel", "FileGrid", "StatusLabel")]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+script = ExtResource("6_aj8wg")
+CashLabel = NodePath("CashLabel")
+RequestLabel = NodePath("RequestPanel/RequestLabel")
+BackBtn = NodePath("NavRow/BackBtn")
+PathLabel = NodePath("NavRow/Path")
+FileGrid = NodePath("FilGrid")
+StatusLabel = NodePath("StatLabel")
+
+[node name="CashLabel" type="Label" parent="UI/CompPanel/VBoxContainer/FilesView" unique_id=364449376]
+layout_mode = 2
+text = "DOLLHAIR: $50"
+
+[node name="RequestPanel" type="PanelContainer" parent="UI/CompPanel/VBoxContainer/FilesView" unique_id=910686386]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d76ji")
+
+[node name="RequestLabel" type="Label" parent="UI/CompPanel/VBoxContainer/FilesView/RequestPanel" unique_id=1813703869]
+layout_mode = 2
+text = "REQUEST: Find \"Q4_Budget.xls\" in Finance"
+autowrap_mode = 2
+
+[node name="NavRow" type="HBoxContainer" parent="UI/CompPanel/VBoxContainer/FilesView" unique_id=463135717]
 layout_mode = 2
 
+[node name="BackBtn" type="Button" parent="UI/CompPanel/VBoxContainer/FilesView/NavRow" unique_id=1211033425]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "< Back"
+
+[node name="Path" type="Label" parent="UI/CompPanel/VBoxContainer/FilesView/NavRow" unique_id=1641165906]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "C:\\OFFICE\\"
+
+[node name="FilGrid" type="GridContainer" parent="UI/CompPanel/VBoxContainer/FilesView" unique_id=2142932894]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+
+[node name="StatLabel" type="Label" parent="UI/CompPanel/VBoxContainer/FilesView" unique_id=92447206]
+layout_mode = 2
+text = "Open the right folder and click the requested file!"
+autowrap_mode = 2
+
 [node name="BlackjackView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=1200519228 node_paths=PackedStringArray("CashLabel", "BetLabel", "DealerLabel", "DealerCards", "PlayerLabel", "PlayerCards", "StatusLabel", "BetDownBtn", "DealBtn", "BetUpBtn", "AllInBtn", "HitBtn", "StandBtn", "DoubleBtn")]
+visible = false
 layout_mode = 2
 script = ExtResource("6_j6kst")
 CashLabel = NodePath("CashRow/CashLabel")
