@@ -2,11 +2,24 @@
 
 [ext_resource type="Script" uid="uid://camrcf2gwhwc8" path="res://Scripts/computer_ovr_lay.gd" id="1_j8tun"]
 [ext_resource type="FontFile" uid="uid://b565ba44pj6fp" path="res://Sprites/PixelOperator.ttf" id="2_h0ib2"]
+[ext_resource type="Texture2D" uid="uid://ca7mfir35geif" path="res://Sprites/folder.png" id="3_hga7n"]
+[ext_resource type="Texture2D" uid="uid://c6yx2v523t0gy" path="res://Sprites/customerservice.png" id="4_j6kst"]
+[ext_resource type="Texture2D" uid="uid://dew80uatx2if6" path="res://Sprites/blackjacklogo.png" id="5_aj8wg"]
+[ext_resource type="Script" uid="uid://yoxbtamekcof" path="res://Scenes/blackjack_view.gd" id="6_j6kst"]
 
 [sub_resource type="Theme" id="Theme_4kpch"]
 
 [sub_resource type="Theme" id="Theme_55t7d"]
 default_font = ExtResource("2_h0ib2")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h0ib2"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66t2e"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sb3d8"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frkhe"]
 bg_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
@@ -25,13 +38,18 @@ default_font = ExtResource("2_h0ib2")
 [sub_resource type="LabelSettings" id="LabelSettings_h1m7h"]
 font = ExtResource("2_h0ib2")
 font_size = 27
-font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hga7n"]
+bg_color = Color(0.043137256, 0.3647059, 0.16470589, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j6kst"]
+bg_color = Color(0.043137256, 0.3647059, 0.16470589, 1)
 
 [node name="ComputerOvrLay" type="CanvasLayer" unique_id=1349595848 node_paths=PackedStringArray("ScreenUI", "AppWindow", "WindowTitle", "CloseWindowBtn", "PowerBtn", "FilesBtn", "SupportBtn", "BlackjackBtn", "SupportView", "FilesView", "BlackjackView")]
 script = ExtResource("1_j8tun")
 ScreenUI = NodePath("UI")
 AppWindow = NodePath("UI/CompPanel")
-WindowTitle = NodePath("UI/CompPanel/VBoxContainer/Title")
+WindowTitle = NodePath("UI/CompPanel/VBoxContainer/PanelContainer/Header/Title")
 CloseWindowBtn = NodePath("UI/CompPanel/VBoxContainer/PanelContainer/Header/CloseButton")
 PowerBtn = NodePath("UI/Desktop/Taskbar/StartBtn")
 FilesBtn = NodePath("UI/Desktop/FilesBtn")
@@ -66,10 +84,6 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 111.0
-offset_top = -43.0
-offset_right = 111.0
-offset_bottom = -43.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_55t7d")
@@ -79,21 +93,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 179.0
-offset_top = 41.0
-offset_right = -178.0
-offset_bottom = -42.0
+offset_left = 180.0
+offset_top = 42.0
+offset_right = -177.0
+offset_bottom = -41.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.3589074, 0.68009645, 0.7857255, 1)
-
-[node name="Taskbar2" type="Panel" parent="UI/Desktop" unique_id=664793997]
-layout_mode = 0
-offset_left = 179.0
-offset_top = 526.0
-offset_right = 974.0
-offset_bottom = 606.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_frkhe")
 
 [node name="FilesBtn" type="Button" parent="UI/Desktop" unique_id=392516381]
 layout_mode = 1
@@ -102,13 +108,20 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -112.0
-offset_top = 211.0
-offset_right = -3.0
-offset_bottom = 270.5
+offset_left = -375.0
+offset_top = -112.0
+offset_right = -285.0
+offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_h0ib2")
 text = "File Requests"
+icon = ExtResource("3_hga7n")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
 
 [node name="SupportBtn" type="Button" parent="UI/Desktop" unique_id=1226802123]
 layout_mode = 1
@@ -117,13 +130,21 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -249.0
-offset_top = 212.0
-offset_right = -132.0
-offset_bottom = 271.0
+offset_left = -392.0
+offset_top = -229.0
+offset_right = -263.0
+offset_bottom = -132.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_66t2e")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sb3d8")
 text = "Customer Support"
+icon = ExtResource("4_j6kst")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
 
 [node name="BlackjackBtn" type="Button" parent="UI/Desktop" unique_id=1076408607]
 layout_mode = 1
@@ -132,43 +153,59 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -387.0
-offset_top = 211.0
-offset_right = -270.0
-offset_bottom = 271.5
+offset_left = -271.0
+offset_top = -231.0
+offset_right = -115.0
+offset_bottom = -126.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "Blackjack.exe"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "
+Blackjack.exe"
+icon = ExtResource("5_aj8wg")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
 
 [node name="Taskbar" type="Panel" parent="UI/Desktop" unique_id=525929849]
 layout_mode = 0
-offset_left = 181.0
-offset_top = 42.0
-offset_right = 313.0
-offset_bottom = 93.0
+offset_left = 180.0
+offset_top = 557.0
+offset_right = 975.0
+offset_bottom = 608.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_frkhe")
 
 [node name="StartBtn" type="Button" parent="UI/Desktop/Taskbar" unique_id=564081122]
 layout_mode = 0
-offset_left = 84.0
-offset_top = 16.0
-offset_right = 128.0
-offset_bottom = 36.0
+offset_left = 92.0
+offset_top = 18.0
+offset_right = 130.0
+offset_bottom = 40.0
 theme_override_font_sizes/font_size = 13
 text = "Power"
 
 [node name="Clock" type="Label" parent="UI/Desktop/Taskbar" unique_id=329450353]
 layout_mode = 0
+offset_left = 2.0
 offset_top = 7.0
-offset_right = 118.0
+offset_right = 120.0
 offset_bottom = 90.0
 text = "12:30
 "
 label_settings = SubResource("LabelSettings_erwvk")
 
+[node name="Taskbar2" type="Panel" parent="UI/Desktop" unique_id=1580795935]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 40.0
+offset_right = 975.0
+offset_bottom = 66.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_frkhe")
+
 [node name="CompPanel" type="PanelContainer" parent="UI" unique_id=767495381]
 visible = false
-custom_minimum_size = Vector2(700, 450)
+custom_minimum_size = Vector2(600, 350)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -202,7 +239,7 @@ theme_override_fonts/font = ExtResource("2_h0ib2")
 theme_override_font_sizes/font_size = 30
 text = "X"
 
-[node name="Title" type="Label" parent="UI/CompPanel/VBoxContainer" unique_id=833045302]
+[node name="Title" type="Label" parent="UI/CompPanel/VBoxContainer/PanelContainer/Header" unique_id=833045302]
 layout_mode = 2
 mouse_filter = 1
 text = "Employee Terminal "
@@ -214,5 +251,97 @@ layout_mode = 2
 [node name="FilesView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=613332028]
 layout_mode = 2
 
-[node name="BlackjackView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=1200519228]
+[node name="BlackjackView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=1200519228 node_paths=PackedStringArray("CashLabel", "BetLabel", "DealerLabel", "DealerCards", "PlayerLabel", "PlayerCards", "StatusLabel", "BetDownBtn", "DealBtn", "BetUpBtn", "HitBtn", "StandBtn")]
 layout_mode = 2
+script = ExtResource("6_j6kst")
+CashLabel = NodePath("CashRow/CashLabel")
+BetLabel = NodePath("CashRow/BetLabel")
+DealerLabel = NodePath("DealerArea/DealerBox/DealerLabel")
+DealerCards = NodePath("DealerArea/DealerBox/DealerCards")
+PlayerLabel = NodePath("PlayerArea/PlayerBox/PlayerLabel")
+PlayerCards = NodePath("PlayerArea/PlayerBox/PlayerCards")
+StatusLabel = NodePath("StatusLabel")
+BetDownBtn = NodePath("BetRow/BetDownBtn")
+DealBtn = NodePath("BetRow/DealBtn")
+BetUpBtn = NodePath("BetRow/BetUpBtn")
+HitBtn = NodePath("ActionRow/HitBtn")
+StandBtn = NodePath("ActionRow/StandBtn")
+
+[node name="CashRow" type="HBoxContainer" parent="UI/CompPanel/VBoxContainer/BlackjackView" unique_id=1591678347]
+layout_mode = 2
+
+[node name="CashLabel" type="Label" parent="UI/CompPanel/VBoxContainer/BlackjackView/CashRow" unique_id=998507761]
+layout_mode = 2
+text = "DOLLHAIRS: $100"
+
+[node name="BetLabel" type="Label" parent="UI/CompPanel/VBoxContainer/BlackjackView/CashRow" unique_id=119487712]
+layout_mode = 2
+text = "BET: $25"
+
+[node name="DealerArea" type="PanelContainer" parent="UI/CompPanel/VBoxContainer/BlackjackView" unique_id=732169184]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hga7n")
+
+[node name="DealerBox" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer/BlackjackView/DealerArea" unique_id=1334965771]
+layout_mode = 2
+
+[node name="DealerLabel" type="Label" parent="UI/CompPanel/VBoxContainer/BlackjackView/DealerArea/DealerBox" unique_id=669069404]
+layout_mode = 2
+text = "DEALER: ?"
+
+[node name="DealerCards" type="Label" parent="UI/CompPanel/VBoxContainer/BlackjackView/DealerArea/DealerBox" unique_id=1458242897]
+layout_mode = 2
+text = "[ 10♠ ] [ ? ]"
+
+[node name="PlayerArea" type="PanelContainer" parent="UI/CompPanel/VBoxContainer/BlackjackView" unique_id=574519616]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j6kst")
+
+[node name="PlayerBox" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer/BlackjackView/PlayerArea" unique_id=569149170]
+layout_mode = 2
+
+[node name="PlayerLabel" type="Label" parent="UI/CompPanel/VBoxContainer/BlackjackView/PlayerArea/PlayerBox" unique_id=36472781]
+layout_mode = 2
+text = "YOUR HAND: 0"
+
+[node name="PlayerCards" type="Label" parent="UI/CompPanel/VBoxContainer/BlackjackView/PlayerArea/PlayerBox" unique_id=1829144184]
+layout_mode = 2
+text = "[ A♥ ] [ 8♣ ]"
+
+[node name="StatusLabel" type="Label" parent="UI/CompPanel/VBoxContainer/BlackjackView" unique_id=1290267986]
+layout_mode = 2
+text = "Place your bet before the boss walks in!"
+
+[node name="BetRow" type="HBoxContainer" parent="UI/CompPanel/VBoxContainer/BlackjackView" unique_id=1192923033]
+layout_mode = 2
+
+[node name="BetDownBtn" type="Button" parent="UI/CompPanel/VBoxContainer/BlackjackView/BetRow" unique_id=631095899]
+layout_mode = 2
+text = "-$10"
+
+[node name="DealBtn" type="Button" parent="UI/CompPanel/VBoxContainer/BlackjackView/BetRow" unique_id=570476154]
+layout_mode = 2
+text = "DEAL"
+
+[node name="BetUpBtn" type="Button" parent="UI/CompPanel/VBoxContainer/BlackjackView/BetRow" unique_id=759589835]
+layout_mode = 2
+text = "+$10"
+
+[node name="AllIn" type="Button" parent="UI/CompPanel/VBoxContainer/BlackjackView/BetRow" unique_id=1383061486]
+layout_mode = 2
+text = "ALL IN"
+
+[node name="Double" type="Button" parent="UI/CompPanel/VBoxContainer/BlackjackView/BetRow" unique_id=2102098415]
+layout_mode = 2
+text = "DOUBLE"
+
+[node name="ActionRow" type="HBoxContainer" parent="UI/CompPanel/VBoxContainer/BlackjackView" unique_id=335390759]
+layout_mode = 2
+
+[node name="HitBtn" type="Button" parent="UI/CompPanel/VBoxContainer/BlackjackView/ActionRow" unique_id=525528402]
+layout_mode = 2
+text = "HIT"
+
+[node name="StandBtn" type="Button" parent="UI/CompPanel/VBoxContainer/BlackjackView/ActionRow" unique_id=186328107]
+layout_mode = 2
+text = "STAND"
