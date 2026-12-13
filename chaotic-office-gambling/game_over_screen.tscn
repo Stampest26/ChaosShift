@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bkuxd7bfow2ro"]
+
+[ext_resource type="Script" uid="uid://ctr24phvvlymq" path="res://game_over_screen.gd" id="1_gt22q"]
+[ext_resource type="AudioStream" uid="uid://di53nlvt5r87b" path="res://Office Chaos/soundshelfstudio-ui-tap-light-513023.mp3" id="2_2yv1s"]
+[ext_resource type="AudioStream" uid="uid://duvc36j4vdjrq" path="res://Office Chaos/JanitorDeath.mp3" id="2_r1tj2"]
+[ext_resource type="AudioStream" uid="uid://dm61bvpko3kvi" path="res://Office Chaos/BossLose.mp3" id="3_0ccdq"]
+[ext_resource type="AudioStream" uid="uid://clslwcrv3tu6r" path="res://Office Chaos/DoorSlam.mp3" id="3_l4tlu"]
+[ext_resource type="AudioStream" uid="uid://cv2q64a47x0i1" path="res://Office Chaos/u_q2hb2391vb-thunder-clap-521194.mp3" id="3_tmhko"]
+[ext_resource type="AudioStream" uid="uid://c7tnwi1gctulc" path="res://Office Chaos/RoseDeath.mp3" id="4_akil3"]
+
+[node name="GameOverScreen" type="CanvasLayer" unique_id=103328547]
+process_mode = 3
+script = ExtResource("1_gt22q")
+JanitorVA = ExtResource("2_r1tj2")
+BossVA = ExtResource("3_0ccdq")
+RoseVA = ExtResource("4_akil3")
+
+[node name="Panel" type="Panel" parent="." unique_id=749396720]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GAMEOVER text" type="Label" parent="." unique_id=1659093735]
+offset_right = 1148.0
+offset_bottom = 298.0
+theme_type_variation = &"HeaderLarge"
+theme_override_colors/font_color = Color(0.6837239, 0, 0.1643998, 1)
+theme_override_colors/font_shadow_color = Color(0.29830498, 0.27422535, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "GAMEOVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=113648609]
+offset_left = 772.0
+offset_top = 529.0
+offset_right = 1128.0
+offset_bottom = 628.0
+theme_override_font_sizes/font_size = 70
+text = "Retry?"
+
+[node name="Reciept" type="Label" parent="." unique_id=1744834599]
+offset_left = 25.0
+offset_top = 303.0
+offset_right = 328.0
+offset_bottom = 522.0
+theme_override_font_sizes/font_size = 40
+
+[node name="TypingSFX" type="AudioStreamPlayer2D" parent="." unique_id=2014701397]
+stream = ExtResource("2_2yv1s")
+
+[node name="deathSFX" type="AudioStreamPlayer2D" parent="." unique_id=1041609922]
+stream = ExtResource("3_tmhko")
+
+[node name="deathVa" type="AudioStreamPlayer2D" parent="." unique_id=182131285]
+stream = ExtResource("3_tmhko")
+
+[node name="SlapSFX" type="AudioStreamPlayer2D" parent="." unique_id=572721531]
+stream = ExtResource("3_l4tlu")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

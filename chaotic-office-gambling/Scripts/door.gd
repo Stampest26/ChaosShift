@@ -103,7 +103,6 @@ func _on_person_event_timer_timeout() -> void:
 			$PersonAudio.stream = coworkerLeavingAudio
 			$PersonAudio.play()
 	elif isBossAtDoor:
-		###PLACE HOLDER BOSS NEEDS SPECIAL STUFF
 		print("BossCame")
 		$PersonAudio.stream = bossLeavingAudio
 	elif isJanitorAtDoor:

@@ -81,6 +81,8 @@ func get_dollhair() -> int:
 	var gm = find_game_manager()
 	if gm and "dollhair" in gm:
 		return gm.dollhair
+	else:
+		print("No dollhairs")
 	if !get_tree().root.has_meta("shared_dollhair"):
 		get_tree().root.set_meta("shared_dollhair", 50)
 	return get_tree().root.get_meta("shared_dollhair")
@@ -89,6 +91,7 @@ func add_dollhair(amount : int) -> void:
 	var gm = find_game_manager()
 	if gm and "dollhair" in gm:
 		gm.dollhair += amount
+		print(gm.dollhair)
 	else:
 		var cur = get_dollhair()
 		get_tree().root.set_meta("shared_dollhair", cur + amount)
