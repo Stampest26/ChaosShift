@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://dbr218u5sriw"]
 
 [ext_resource type="Script" uid="uid://camrcf2gwhwc8" path="res://Scripts/computer_ovr_lay.gd" id="1_j8tun"]
-[ext_resource type="FontFile" uid="uid://b565ba44pj6fp" path="res://Sprites/PixelOperator.ttf" id="2_h0ib2"]
-[ext_resource type="Texture2D" uid="uid://ca7mfir35geif" path="res://Sprites/folder.png" id="3_hga7n"]
-[ext_resource type="Texture2D" uid="uid://c6yx2v523t0gy" path="res://Sprites/customerservice.png" id="4_j6kst"]
-[ext_resource type="Texture2D" uid="uid://dew80uatx2if6" path="res://Sprites/blackjacklogo.png" id="5_aj8wg"]
+[ext_resource type="FontFile" uid="uid://b565ba44pj6fp" path="res://Actual Sprites/PlaceHolder Sprites/PixelOperator.ttf" id="2_h0ib2"]
+[ext_resource type="Texture2D" uid="uid://ca7mfir35geif" path="res://Actual Sprites/PlaceHolder Sprites/folder.png" id="3_hga7n"]
+[ext_resource type="Texture2D" uid="uid://c6yx2v523t0gy" path="res://Actual Sprites/PlaceHolder Sprites/customerservice.png" id="4_j6kst"]
+[ext_resource type="Texture2D" uid="uid://dew80uatx2if6" path="res://Actual Sprites/PlaceHolder Sprites/blackjacklogo.png" id="5_aj8wg"]
 [ext_resource type="Script" uid="uid://dlae4206kjlk7" path="res://Scripts/files_view.gd" id="6_aj8wg"]
 [ext_resource type="Script" uid="uid://yoxbtamekcof" path="res://Scripts/blackjack_view.gd" id="6_j6kst"]
+[ext_resource type="Script" uid="uid://dyp2g8lt37v7i" path="res://Scripts/support_view.gd" id="6_sb3d8"]
 
 [sub_resource type="Theme" id="Theme_4kpch"]
 
@@ -40,8 +41,23 @@ default_font = ExtResource("2_h0ib2")
 font = ExtResource("2_h0ib2")
 font_size = 27
 
+[sub_resource type="Theme" id="Theme_r34mx"]
+default_font = ExtResource("2_h0ib2")
+default_font_size = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r34mx"]
+bg_color = Color(0.48104453, 0.26196682, 0.7249392, 1)
+
+[sub_resource type="Theme" id="Theme_sb3d8"]
+default_font = ExtResource("2_h0ib2")
+default_font_size = 25
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d76ji"]
 bg_color = Color(0.017709728, 0.08421972, 0.22283724, 1)
+
+[sub_resource type="Theme" id="Theme_aj8wg"]
+default_font = ExtResource("2_h0ib2")
+default_font_size = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hga7n"]
 bg_color = Color(0.043137256, 0.3647059, 0.16470589, 1)
@@ -112,9 +128,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -375.0
+offset_left = -369.0
 offset_top = -112.0
-offset_right = -285.0
+offset_right = -279.0
 offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -135,12 +151,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -392.0
-offset_top = -229.0
-offset_right = -263.0
-offset_bottom = -132.0
+offset_top = -238.0
+offset_right = -258.0
+offset_bottom = -129.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_66t2e")
 theme_override_styles/hover = SubResource("StyleBoxFlat_sb3d8")
 text = "Customer Support"
@@ -183,18 +200,18 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_frkhe")
 [node name="StartBtn" type="Button" parent="UI/Desktop/Taskbar" unique_id=564081122]
 layout_mode = 0
 offset_left = 92.0
-offset_top = 18.0
-offset_right = 130.0
+offset_top = 9.0
+offset_right = 143.0
 offset_bottom = 40.0
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 17
 text = "Power"
 
 [node name="Clock" type="Label" parent="UI/Desktop/Taskbar" unique_id=329450353]
 layout_mode = 0
 offset_left = 2.0
-offset_top = 7.0
+offset_top = 5.0
 offset_right = 120.0
-offset_bottom = 90.0
+offset_bottom = 88.0
 text = "12:30
 "
 label_settings = SubResource("LabelSettings_erwvk")
@@ -249,12 +266,67 @@ mouse_filter = 1
 text = "Employee Terminal "
 label_settings = SubResource("LabelSettings_h1m7h")
 
-[node name="SupportView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=21015611]
+[node name="SupportView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=21015611 node_paths=PackedStringArray("CashLabel", "StreakLabel", "TicketText", "OptionABtn", "OptionBBtn", "StatusLabel")]
 layout_mode = 2
+theme = SubResource("Theme_r34mx")
+theme_override_constants/separation = 8
+script = ExtResource("6_sb3d8")
+CashLabel = NodePath("TopBar/CashLnl")
+StreakLabel = NodePath("TopBar/StreakLbl")
+TicketText = NodePath("TicketBox/TicketTxt")
+OptionABtn = NodePath("ButtonRow/A")
+OptionBBtn = NodePath("ButtonRow/B")
+StatusLabel = NodePath("SatLabel")
+
+[node name="TopBar" type="HBoxContainer" parent="UI/CompPanel/VBoxContainer/SupportView" unique_id=1328387194]
+layout_mode = 2
+
+[node name="CashLnl" type="Label" parent="UI/CompPanel/VBoxContainer/SupportView/TopBar" unique_id=264640274]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DOLLHAIRS: $50"
+
+[node name="StreakLbl" type="Label" parent="UI/CompPanel/VBoxContainer/SupportView/TopBar" unique_id=396765175]
+layout_mode = 2
+text = "STREAK: 0"
+
+[node name="TicketBox" type="PanelContainer" parent="UI/CompPanel/VBoxContainer/SupportView" unique_id=1832671194]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_r34mx")
+
+[node name="TicketTxt" type="Label" parent="UI/CompPanel/VBoxContainer/SupportView/TicketBox" unique_id=296438830]
+layout_mode = 2
+text = "TICKET #101: Customer complaint goes here..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="UI/CompPanel/VBoxContainer/SupportView" unique_id=455912397]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="A" type="Button" parent="UI/CompPanel/VBoxContainer/SupportView/ButtonRow" unique_id=1932634728]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "REFUND ($)"
+
+[node name="B" type="Button" parent="UI/CompPanel/VBoxContainer/SupportView/ButtonRow" unique_id=1682021313]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "TECH FIX"
+
+[node name="SatLabel" type="Label" parent="UI/CompPanel/VBoxContainer/SupportView" unique_id=1679051176]
+layout_mode = 2
+text = "Pick fast!"
+horizontal_alignment = 1
 
 [node name="FilesView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=613332028 node_paths=PackedStringArray("CashLabel", "RequestLabel", "BackBtn", "PathLabel", "FileGrid", "StatusLabel")]
 visible = false
 layout_mode = 2
+theme = SubResource("Theme_sb3d8")
 theme_override_constants/separation = 6
 script = ExtResource("6_aj8wg")
 CashLabel = NodePath("CashLabel")
@@ -274,7 +346,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_d76ji")
 
 [node name="RequestLabel" type="Label" parent="UI/CompPanel/VBoxContainer/FilesView/RequestPanel" unique_id=1813703869]
 layout_mode = 2
-text = "REQUEST: Find \"Q4_Budget.xls\" in Finance"
+text = "  REQUEST: Find \"Q4_Budget.xls\" in Finance"
 autowrap_mode = 2
 
 [node name="NavRow" type="HBoxContainer" parent="UI/CompPanel/VBoxContainer/FilesView" unique_id=463135717]
@@ -303,6 +375,7 @@ autowrap_mode = 2
 [node name="BlackjackView" type="VBoxContainer" parent="UI/CompPanel/VBoxContainer" unique_id=1200519228 node_paths=PackedStringArray("CashLabel", "BetLabel", "DealerLabel", "DealerCards", "PlayerLabel", "PlayerCards", "StatusLabel", "BetDownBtn", "DealBtn", "BetUpBtn", "AllInBtn", "HitBtn", "StandBtn", "DoubleBtn")]
 visible = false
 layout_mode = 2
+theme = SubResource("Theme_aj8wg")
 script = ExtResource("6_j6kst")
 CashLabel = NodePath("CashRow/CashLabel")
 BetLabel = NodePath("CashRow/BetLabel")

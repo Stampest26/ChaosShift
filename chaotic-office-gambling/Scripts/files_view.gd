@@ -39,17 +39,33 @@ func on_visibility_changed() -> void:
 		if targetFile == "":
 			pick_new_request()
 		go_root()
+func find_game_manager() -> Node:
+	if GameMan and is_instance_valid(GameMan):
+		return GameMan
+	var root = get_tree().current_scene
+	if root:
+		GameMan = root.find_child("GameManager", true, false)
+		if !GameMan:
+			GameMan = root.find_child("*GameMan*", true, false)
+	if !GameMan and has_node("/root/GameManager"):
+		GameMan = get_node("/root/GameManager")
+	return GameMan
 
 func get_dollhair() -> int:
-	if GameMan and "dollhair" in GameMan:
-		return GameMan.dollhair
-	return fallbackCash
+	var gm = find_game_manager()
+	if gm and "dollhair" in gm:
+		return gm.dollhair
+	if !get_tree().root.has_meta("shared_dollhair"):
+		get_tree().root.set_meta("shared_dollhair", 50)
+	return get_tree().root.get_meta("shared_dollhair")
 
 func add_dollhair(amount : int) -> void:
-	if GameMan and "dollhair" in GameMan:
-		GameMan.dollhair += amount
+	var gm = find_game_manager()
+	if gm and "dollhair" in gm:
+		gm.dollhair += amount
 	else:
-		fallbackCash += amount
+		var cur = get_dollhair()
+		get_tree().root.set_meta("shared_dollhair", cur + amount)
 	update_cash_ui()
 
 func update_cash_ui() -> void:
