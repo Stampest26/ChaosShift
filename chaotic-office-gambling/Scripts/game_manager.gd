@@ -18,8 +18,6 @@ var netloss = 0
 var elapsedTime : float
 
 
-
-
 func GameOver(death : String):
 	if gameOverScreen.hasEnded:
 		return
@@ -29,7 +27,7 @@ func GameOver(death : String):
 func _process(delta: float) -> void:
 	elapsedTime += delta
 	if get_node("/root/Main/Door").isBossAtDoor:
-		if get_node("/root/Main/ComputerOvrLay").BlackjackView.visible or !get_node("/root/Main/Door").isDoorOpen:
+		if get_node("/root/Main/ComputerOvrLay").IsGambling or !get_node("/root/Main/Door").isDoorOpen:
 			GameOver("boss")
 	statLabel.text = "Dollhairs: " + str(dollhair) + "\nTime: " + str(round(elapsedTime)) + "\nDifficulty scale: " + str(Engine.time_scale)
 	
@@ -39,9 +37,9 @@ func changeMoney(difference : float):
 	print(dollhair)
 
 func _on_paper_stack_failed_task():
-	changeMoney(-10)
+	changeMoney(-50)
 func _on_paper_stack_completed_task() -> void:
-	changeMoney(10)
+	changeMoney(50)
 
 
 func _on_difficulty_tick_timeout() -> void:

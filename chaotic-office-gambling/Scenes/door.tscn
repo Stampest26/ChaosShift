@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://u5wumv4c0sb"]
+[gd_scene format=3 uid="uid://7wp12dy8l87d"]
 
 [ext_resource type="Script" uid="uid://i41nfkj5jmah" path="res://Scripts/door.gd" id="1_v6xrn"]
 [ext_resource type="Texture2D" uid="uid://bp0ow3jhj2xf4" path="res://Actual Sprites/IMG_8798.png" id="2_6hwww"]
@@ -60,7 +60,7 @@ one_shot = true
 autostart = true
 
 [node name="PersonEventTimer" type="Timer" parent="." unique_id=220032976]
-wait_time = 5.0
+wait_time = 7.0
 one_shot = true
 
 [node name="BossKnockTimer" type="Timer" parent="." unique_id=456954931]

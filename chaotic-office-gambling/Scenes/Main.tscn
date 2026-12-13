@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c22psnaouq31f" path="res://Actual Sprites/PlaceHolder Sprites/Office(Bent).png" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://coyay0juwonc2" path="res://Scripts/cameraMovement.gd" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://bj00nhpjjjp65" path="res://Scripts/player_input_manager.gd" id="2_lquwl"]
-[ext_resource type="PackedScene" uid="uid://1akv1d0k54lm" path="res://Scenes/rose.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://tspgjw0bmcjj" path="res://Scenes/rose.tscn" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://dr41jqtqj2bh6" path="res://Actual Sprites/PlaceHolder Sprites/Cup Sprite (1).png" id="4_50glp"]
 [ext_resource type="Texture2D" uid="uid://d01cnwb626ofb" path="res://Actual Sprites/PlaceHolder Sprites/Cursor Sprite (1).png" id="5_jw32o"]
 [ext_resource type="PackedScene" uid="uid://br5sjem7rc5b2" path="res://Scenes/water_cooler.tscn" id="6_3dxm6"]
@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dbr218u5sriw" path="res://Scenes/computer_ovr_lay.tscn" id="7_trn2v"]
 [ext_resource type="Texture2D" uid="uid://4ryytr63ju8c" path="res://Actual Sprites/computer.png" id="10_4kpch"]
 [ext_resource type="Script" uid="uid://d0ld32fwhg53d" path="res://Scripts/computerobj.gd" id="11_grg3l"]
-[ext_resource type="PackedScene" uid="uid://u5wumv4c0sb" path="res://Scenes/door.tscn" id="13_1p5hy"]
+[ext_resource type="PackedScene" uid="uid://7wp12dy8l87d" path="res://Scenes/door.tscn" id="13_1p5hy"]
 [ext_resource type="PackedScene" uid="uid://d2us763ya8lv2" path="res://Scenes/Shredder.tscn" id="13_frkhe"]
 [ext_resource type="PackedScene" uid="uid://du0t8n82yorhs" path="res://gerald.tscn" id="14_1p5hy"]
 [ext_resource type="PackedScene" uid="uid://bkuxd7bfow2ro" path="res://game_over_screen.tscn" id="15_h1m7h"]
@@ -57,6 +57,7 @@ gameOverScreen = NodePath("../GameOverScreen")
 
 [node name="DifficultyTick" type="Timer" parent="GameManager" unique_id=1755717832]
 wait_time = 10.0
+autostart = true
 
 [node name="PlayerInputManager" type="Node2D" parent="." unique_id=2035328240 node_paths=PackedStringArray("Cursor", "CursorImage")]
 script = ExtResource("2_lquwl")
@@ -68,7 +69,7 @@ CursorSprite = ExtResource("5_jw32o")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1371491240]
 script = ExtResource("2_0xm2m")
-scrollSpeed = 300.0
+scrollSpeed = 150.0
 maxDistance = 1240.0
 
 [node name="LeftCollider" type="Area2D" parent="Camera2D" unique_id=137741008]
